@@ -1,0 +1,533 @@
+﻿<#
+  Full Dive Tech - gerenciador de versoes do projeto Full Dive
+  - Verifica um canal de atualizacao (manifest.json via HTTPS ou arquivo local)
+  - Baixa o pacote do jogo, confere SHA-256, instala em pasta versionada
+  - Mantem versoes anteriores para rollback
+  - Executa a versao atual e mostra documentacao/changelog
+
+  Seguranca: o manifest remoto NAO executa comandos. Ele so pode apontar
+  para um .zip HTTPS cujo SHA-256 precisa bater. O executavel lancado e
+  sempre um .exe de dentro da pasta da versao instalada.
+#>
+param(
+    [switch]$Check,
+    [switch]$Launch,
+    [string]$InstallZip,
+    [string]$Version,
+    [string]$Manifest
+)
+
+$ErrorActionPreference = 'Stop'
+try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
+
+$script:AppRoot   = Split-Path -Parent $PSScriptRoot
+$script:DataRoot  = Join-Path $env:LOCALAPPDATA 'FullDiveTech'
+$script:VersionsDir = Join-Path $script:DataRoot 'versions'
+$script:CacheDir    = Join-Path $script:DataRoot 'cache'
+$script:StatePath   = Join-Path $script:DataRoot 'state.json'
+$script:UserConfigPath = Join-Path $script:DataRoot 'config.json'
+$script:DefaultConfigPath = Join-Path $script:AppRoot 'config.json'
+$script:LatestManifest = $null
+$script:LogBox = $null
+$script:StatusLabel = $null
+
+foreach ($d in @($script:DataRoot, $script:VersionsDir, $script:CacheDir)) {
+    if (-not (Test-Path $d)) { New-Item -ItemType Directory -Path $d -Force | Out-Null }
+}
+
+function Write-Log([string]$Message) {
+    $line = "[{0}] {1}" -f (Get-Date -Format 'HH:mm:ss'), $Message
+    Write-Host $line
+    if ($script:LogBox) {
+        $script:LogBox.AppendText($line + "`r`n")
+        $script:LogBox.SelectionStart = $script:LogBox.Text.Length
+        $script:LogBox.ScrollToCaret()
+    }
+    if ($script:StatusLabel) { $script:StatusLabel.Text = $Message }
+}
+
+function Read-JsonFile([string]$Path, $Default) {
+    if (Test-Path $Path) {
+        try { return (Get-Content -Raw -Encoding UTF8 $Path | ConvertFrom-Json) } catch {}
+    }
+    return $Default
+}
+
+function Save-JsonFile([string]$Path, $Object) {
+    $Object | ConvertTo-Json -Depth 8 | Set-Content -Encoding UTF8 $Path
+}
+
+function Get-Config {
+    $cfg = Read-JsonFile $script:DefaultConfigPath ([pscustomobject]@{})
+    $user = Read-JsonFile $script:UserConfigPath $null
+    if ($user) { $cfg = $user }
+    if (-not $cfg.PSObject.Properties['channelUrl']) { $cfg | Add-Member channelUrl '' }
+    if (-not $cfg.PSObject.Properties['autoUpdate']) { $cfg | Add-Member autoUpdate $true }
+    if (-not $cfg.PSObject.Properties['channelName']) { $cfg | Add-Member channelName 'stable' }
+    return $cfg
+}
+
+function Save-Config($Config) { Save-JsonFile $script:UserConfigPath $Config }
+
+function Get-State {
+    $state = Read-JsonFile $script:StatePath $null
+    if (-not $state) {
+        $state = [pscustomobject]@{ currentVersion = $null; history = @(); lastCheck = $null }
+    }
+    if (-not $state.PSObject.Properties['history']) { $state | Add-Member history @() }
+    return $state
+}
+
+function Save-State($State) { Save-JsonFile $script:StatePath $State }
+
+function Compare-Version([string]$A, [string]$B) {
+    if (-not $A) { return -1 }
+    if (-not $B) { return 1 }
+    $pa = @($A -replace '^v','' -split '[.\-]' | ForEach-Object { if ($_ -match '^\d+$') { [int]$_ } else { 0 } })
+    $pb = @($B -replace '^v','' -split '[.\-]' | ForEach-Object { if ($_ -match '^\d+$') { [int]$_ } else { 0 } })
+    $n = [Math]::Max($pa.Count, $pb.Count)
+    for ($i = 0; $i -lt $n; $i++) {
+        $x = if ($i -lt $pa.Count) { $pa[$i] } else { 0 }
+        $y = if ($i -lt $pb.Count) { $pb[$i] } else { 0 }
+        if ($x -lt $y) { return -1 }
+        if ($x -gt $y) { return 1 }
+    }
+    return 0
+}
+
+function Get-Manifest([string]$Source) {
+    if (-not $Source) { throw 'Nenhum canal configurado. Cole a URL do manifest.json em Configuracoes.' }
+    if ($Source -match '^https://') {
+        Write-Log "Consultando canal: $Source"
+        return Invoke-RestMethod -Uri $Source -UseBasicParsing -TimeoutSec 30
+    }
+    if ($Source -match '^http://') { throw 'Canal precisa ser HTTPS.' }
+    if (Test-Path $Source) {
+        return (Get-Content -Raw -Encoding UTF8 $Source | ConvertFrom-Json)
+    }
+    throw "Canal nao encontrado: $Source"
+}
+
+function Get-Sha256([string]$Path) {
+    return (Get-FileHash -Algorithm SHA256 -Path $Path).Hash.ToLowerInvariant()
+}
+
+function Expand-ZipSafe([string]$ZipPath, [string]$Destination) {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    if (-not (Test-Path $Destination)) { New-Item -ItemType Directory -Path $Destination -Force | Out-Null }
+    $destFull = [IO.Path]::GetFullPath($Destination)
+    $archive = [IO.Compression.ZipFile]::OpenRead($ZipPath)
+    try {
+        foreach ($entry in $archive.Entries) {
+            $target = [IO.Path]::GetFullPath((Join-Path $destFull $entry.FullName))
+            if (-not $target.StartsWith($destFull, [StringComparison]::OrdinalIgnoreCase)) {
+                throw "Entrada insegura no zip: $($entry.FullName)"
+            }
+            if ($entry.FullName.EndsWith('/') -or $entry.FullName.EndsWith('\')) {
+                New-Item -ItemType Directory -Path $target -Force | Out-Null
+                continue
+            }
+            $parent = Split-Path -Parent $target
+            if (-not (Test-Path $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
+            [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $target, $true)
+        }
+    } finally { $archive.Dispose() }
+}
+
+function Find-GameExe([string]$VersionDir, [string]$Preferred) {
+    if ($Preferred) {
+        $candidate = Join-Path $VersionDir $Preferred
+        if (Test-Path $candidate) { return $candidate }
+    }
+    $known = Join-Path $VersionDir 'PrototipoImersaoQuarto.exe'
+    if (Test-Path $known) { return $known }
+    $exe = Get-ChildItem -Path $VersionDir -Filter '*.exe' -Recurse -File |
+        Where-Object { $_.Name -notmatch 'FullDiveTech|unins|setup' } |
+        Select-Object -First 1
+    if ($exe) { return $exe.FullName }
+    return $null
+}
+
+function Install-Package([string]$ZipPath, [string]$Version, [string]$ExpectedSha256, [string]$PreferredExe) {
+    if (-not (Test-Path $ZipPath)) { throw "Pacote nao encontrado: $ZipPath" }
+    if ($ExpectedSha256) {
+        $actual = Get-Sha256 $ZipPath
+        if ($actual -ne $ExpectedSha256.ToLowerInvariant()) {
+            throw "SHA-256 nao bate. Esperado $ExpectedSha256, recebido $actual. Instalacao cancelada."
+        }
+        Write-Log 'SHA-256 conferido.'
+    }
+    $safeVersion = ($Version -replace '[^A-Za-z0-9.\-]', '_')
+    $versionDir = Join-Path $script:VersionsDir $safeVersion
+    $staging = Join-Path $script:CacheDir ("staging-" + $safeVersion)
+    if (Test-Path $staging) { Remove-Item $staging -Recurse -Force }
+    Write-Log "Instalando versao $Version..."
+    Expand-ZipSafe $ZipPath $staging
+    $exe = Find-GameExe $staging $PreferredExe
+    if (-not $exe) { throw 'Nenhum executavel do jogo encontrado dentro do pacote.' }
+    if (Test-Path $versionDir) { Remove-Item $versionDir -Recurse -Force }
+    Move-Item $staging $versionDir
+    $state = Get-State
+    if ($state.currentVersion -and $state.currentVersion -ne $Version) {
+        $state.history = @($state.currentVersion) + @($state.history | Where-Object { $_ -ne $state.currentVersion })
+    }
+    $state.currentVersion = $Version
+    Save-State $state
+    Write-Log "Versao $Version instalada e definida como atual."
+    return $versionDir
+}
+
+function Download-Package($Latest) {
+    $url = [string]$Latest.downloadUrl
+    if ($url -notmatch '^https://') { throw 'downloadUrl do manifest precisa ser HTTPS.' }
+    if (-not $Latest.sha256) { throw 'Manifest sem sha256. Por seguranca, nao vou baixar.' }
+    $fileName = 'FullDive-' + ($Latest.version -replace '[^A-Za-z0-9.\-]', '_') + '.zip'
+    $dest = Join-Path $script:CacheDir $fileName
+    Write-Log "Baixando $($Latest.label) ($([Math]::Round($Latest.sizeBytes/1MB,1)) MB)..."
+    try {
+        $job = Start-BitsTransfer -Source $url -Destination $dest -Asynchronous -DisplayName 'Full Dive Tech'
+        while ($job.JobState -in @('Transferring','Connecting','Queued','TransientError')) {
+            if ($job.BytesTotal -gt 0) {
+                $pct = [Math]::Round(100 * $job.BytesTransferred / $job.BytesTotal)
+                Write-Log "Download: $pct%"
+            }
+            Start-Sleep -Milliseconds 700
+            try { [System.Windows.Forms.Application]::DoEvents() } catch {}
+            $job = Get-BitsTransfer -JobId $job.JobId
+        }
+        if ($job.JobState -ne 'Transferred') { throw "BITS terminou em estado $($job.JobState)" }
+        Complete-BitsTransfer -BitsJob $job
+    } catch {
+        Write-Log "BITS falhou ($($_.Exception.Message)). Tentando download direto..."
+        Invoke-WebRequest -Uri $url -OutFile $dest -UseBasicParsing
+    }
+    return $dest
+}
+
+function Update-FromChannel([bool]$Force) {
+    $cfg = Get-Config
+    $source = if ($Manifest) { $Manifest } else { [string]$cfg.channelUrl }
+    $manifestData = Get-Manifest $source
+    $script:LatestManifest = $manifestData
+    $latest = $manifestData.latest
+    $state = Get-State
+    $state.lastCheck = (Get-Date).ToString('o')
+    Save-State $state
+    Write-Log "Canal: $($manifestData.channel) | ultima versao: $($latest.version) ($($latest.label)) | instalada: $($state.currentVersion)"
+    $cmp = Compare-Version ([string]$latest.version) ([string]$state.currentVersion)
+    if ($cmp -le 0 -and -not $Force) {
+        Write-Log 'Voce ja esta na versao mais nova.'
+        return $false
+    }
+    $zip = Download-Package $latest
+    Install-Package $zip ([string]$latest.version) ([string]$latest.sha256) ([string]$latest.exe) | Out-Null
+    return $true
+}
+
+function Start-CurrentGame {
+    $state = Get-State
+    if (-not $state.currentVersion) { throw 'Nenhuma versao instalada ainda. Atualize ou importe um zip.' }
+    $safeVersion = ($state.currentVersion -replace '[^A-Za-z0-9.\-]', '_')
+    $versionDir = Join-Path $script:VersionsDir $safeVersion
+    $exe = Find-GameExe $versionDir $null
+    if (-not $exe) { throw "Executavel nao encontrado em $versionDir" }
+    Write-Log "Abrindo $($state.currentVersion): $exe"
+    Start-Process -FilePath $exe -WorkingDirectory (Split-Path -Parent $exe)
+}
+
+function Set-CurrentVersion([string]$Version) {
+    $safeVersion = ($Version -replace '[^A-Za-z0-9.\-]', '_')
+    $versionDir = Join-Path $script:VersionsDir $safeVersion
+    if (-not (Test-Path $versionDir)) { throw "Versao $Version nao esta instalada." }
+    $state = Get-State
+    if ($state.currentVersion -and $state.currentVersion -ne $Version) {
+        $state.history = @($state.currentVersion) + @($state.history | Where-Object { $_ -ne $state.currentVersion })
+    }
+    $state.currentVersion = $Version
+    Save-State $state
+    Write-Log "Versao atual agora e $Version."
+}
+
+# ---------- CLI ----------
+if ($Check -or $Launch -or $InstallZip) {
+    try {
+        if ($InstallZip) {
+            if (-not $Version) { throw 'Use -Version junto com -InstallZip.' }
+            Install-Package $InstallZip $Version $null $null | Out-Null
+        }
+        if ($Check) { Update-FromChannel $false | Out-Null }
+        if ($Launch) { Start-CurrentGame }
+        exit 0
+    } catch {
+        Write-Host "ERRO: $($_.Exception.Message)"
+        exit 1
+    }
+}
+
+# ---------- GUI ----------
+Add-Type -AssemblyName System.Windows.Forms
+Add-Type -AssemblyName System.Drawing
+[System.Windows.Forms.Application]::EnableVisualStyles()
+
+$bg = [Drawing.Color]::FromArgb(16, 20, 32)
+$panel = [Drawing.Color]::FromArgb(28, 34, 52)
+$accent = [Drawing.Color]::FromArgb(255, 140, 66)
+$colorText = [Drawing.Color]::FromArgb(240, 242, 248)
+$muted = [Drawing.Color]::FromArgb(170, 178, 198)
+
+$form = New-Object Windows.Forms.Form
+$form.Text = 'Full Dive Tech'
+$form.Size = New-Object Drawing.Size(1020, 680)
+$form.StartPosition = 'CenterScreen'
+$form.BackColor = $bg
+$form.ForeColor = $colorText
+$form.Font = New-Object Drawing.Font('Segoe UI', 10)
+
+$title = New-Object Windows.Forms.Label
+$title.Text = 'FULL DIVE TECH'
+$title.Font = New-Object Drawing.Font('Segoe UI', 22, [Drawing.FontStyle]::Bold)
+$title.ForeColor = $accent
+$title.Location = New-Object Drawing.Point(24, 16)
+$title.AutoSize = $true
+$form.Controls.Add($title)
+
+$subtitle = New-Object Windows.Forms.Label
+$subtitle.Text = 'Central de versoes, atualizacoes e documentacao do projeto Full Dive'
+$subtitle.ForeColor = $muted
+$subtitle.Location = New-Object Drawing.Point(26, 56)
+$subtitle.AutoSize = $true
+$form.Controls.Add($subtitle)
+
+$script:VersionLabel = New-Object Windows.Forms.Label
+$script:VersionLabel.Location = New-Object Drawing.Point(26, 86)
+$script:VersionLabel.AutoSize = $true
+$form.Controls.Add($script:VersionLabel)
+
+$script:StatusLabel = New-Object Windows.Forms.Label
+$script:StatusLabel.Location = New-Object Drawing.Point(26, 112)
+$script:StatusLabel.Size = New-Object Drawing.Size(950, 24)
+$script:StatusLabel.ForeColor = $muted
+$form.Controls.Add($script:StatusLabel)
+
+function New-Button([string]$Text, [int]$X, [int]$Y, [int]$W) {
+    $b = New-Object Windows.Forms.Button
+    $b.Text = $Text
+    $b.Location = New-Object Drawing.Point($X, $Y)
+    $b.Size = New-Object Drawing.Size($W, 42)
+    $b.BackColor = $panel
+    $b.ForeColor = $colorText
+    $b.FlatStyle = 'Flat'
+    $b.FlatAppearance.BorderColor = $accent
+    return $b
+}
+
+$btnPlay = New-Button 'JOGAR' 26 142 170
+$btnPlay.BackColor = $accent
+$btnPlay.ForeColor = [Drawing.Color]::Black
+$btnPlay.Font = New-Object Drawing.Font('Segoe UI', 12, [Drawing.FontStyle]::Bold)
+$form.Controls.Add($btnPlay)
+
+$btnUpdate = New-Button 'Verificar atualizacao' 210 142 210
+$form.Controls.Add($btnUpdate)
+
+$btnImport = New-Button 'Importar zip local' 434 142 190
+$form.Controls.Add($btnImport)
+
+$btnFolder = New-Button 'Abrir pasta' 638 142 150
+$form.Controls.Add($btnFolder)
+
+$tabs = New-Object Windows.Forms.TabControl
+$tabs.Location = New-Object Drawing.Point(26, 202)
+$tabs.Size = New-Object Drawing.Size(950, 420)
+$form.Controls.Add($tabs)
+
+function New-Tab([string]$Text) {
+    $page = New-Object Windows.Forms.TabPage
+    $page.Text = $Text
+    $page.BackColor = $panel
+    $page.ForeColor = $colorText
+    $tabs.TabPages.Add($page)
+    return $page
+}
+
+# Aba novidades
+$pageNews = New-Tab 'Novidades'
+$newsBox = New-Object Windows.Forms.TextBox
+$newsBox.Multiline = $true
+$newsBox.ReadOnly = $true
+$newsBox.ScrollBars = 'Vertical'
+$newsBox.Dock = 'Fill'
+$newsBox.BackColor = $panel
+$newsBox.ForeColor = $colorText
+$newsBox.Font = New-Object Drawing.Font('Consolas', 10)
+$pageNews.Controls.Add($newsBox)
+
+# Aba versoes
+$pageVersions = New-Tab 'Versoes instaladas'
+$versionList = New-Object Windows.Forms.ListBox
+$versionList.Location = New-Object Drawing.Point(12, 12)
+$versionList.Size = New-Object Drawing.Size(560, 330)
+$versionList.BackColor = $bg
+$versionList.ForeColor = $colorText
+$pageVersions.Controls.Add($versionList)
+$btnUseVersion = New-Button 'Usar versao selecionada' 590 12 250
+$pageVersions.Controls.Add($btnUseVersion)
+$btnRollback = New-Button 'Voltar para anterior' 590 66 250
+$pageVersions.Controls.Add($btnRollback)
+
+# Aba documentacao
+$pageDocs = New-Tab 'Documentacao'
+$docList = New-Object Windows.Forms.ListBox
+$docList.Location = New-Object Drawing.Point(12, 12)
+$docList.Size = New-Object Drawing.Size(240, 330)
+$docList.BackColor = $bg
+$docList.ForeColor = $colorText
+$pageDocs.Controls.Add($docList)
+$docBox = New-Object Windows.Forms.TextBox
+$docBox.Multiline = $true
+$docBox.ReadOnly = $true
+$docBox.ScrollBars = 'Vertical'
+$docBox.Location = New-Object Drawing.Point(266, 12)
+$docBox.Size = New-Object Drawing.Size(660, 360)
+$docBox.BackColor = $panel
+$docBox.ForeColor = $colorText
+$docBox.Font = New-Object Drawing.Font('Consolas', 9.5)
+$pageDocs.Controls.Add($docBox)
+
+# Aba configuracoes
+$pageConfig = New-Tab 'Configuracoes'
+$cfgLabel = New-Object Windows.Forms.Label
+$cfgLabel.Text = 'URL do canal de atualizacao (manifest.json HTTPS):'
+$cfgLabel.Location = New-Object Drawing.Point(12, 16)
+$cfgLabel.AutoSize = $true
+$pageConfig.Controls.Add($cfgLabel)
+$channelBox = New-Object Windows.Forms.TextBox
+$channelBox.Location = New-Object Drawing.Point(12, 44)
+$channelBox.Size = New-Object Drawing.Size(900, 28)
+$pageConfig.Controls.Add($channelBox)
+$autoCheck = New-Object Windows.Forms.CheckBox
+$autoCheck.Text = 'Baixar e instalar atualizacoes automaticamente ao abrir'
+$autoCheck.Location = New-Object Drawing.Point(12, 88)
+$autoCheck.AutoSize = $true
+$pageConfig.Controls.Add($autoCheck)
+$btnSaveConfig = New-Button 'Salvar configuracoes' 12 124 240
+$pageConfig.Controls.Add($btnSaveConfig)
+$cfgHint = New-Object Windows.Forms.Label
+$cfgHint.Text = 'O canal e publicado pelo Muse: manifest.json + pacote .zip com SHA-256. Sem canal, use "Importar zip local".'
+$cfgHint.Location = New-Object Drawing.Point(12, 182)
+$cfgHint.Size = New-Object Drawing.Size(900, 44)
+$cfgHint.ForeColor = $muted
+$pageConfig.Controls.Add($cfgHint)
+
+# Aba registro
+$pageLog = New-Tab 'Registro'
+$script:LogBox = New-Object Windows.Forms.TextBox
+$script:LogBox.Multiline = $true
+$script:LogBox.ReadOnly = $true
+$script:LogBox.ScrollBars = 'Vertical'
+$script:LogBox.Dock = 'Fill'
+$script:LogBox.BackColor = $bg
+$script:LogBox.ForeColor = $colorText
+$script:LogBox.Font = New-Object Drawing.Font('Consolas', 9.5)
+$pageLog.Controls.Add($script:LogBox)
+
+function Refresh-Ui {
+    $state = Get-State
+    $cfg = Get-Config
+    $current = if ($state.currentVersion) { $state.currentVersion } else { 'nenhuma' }
+    $script:VersionLabel.Text = "Versao instalada: $current    Canal: $($cfg.channelName)"
+    $channelBox.Text = [string]$cfg.channelUrl
+    $autoCheck.Checked = [bool]$cfg.autoUpdate
+    $versionList.Items.Clear()
+    if (Test-Path $script:VersionsDir) {
+        Get-ChildItem $script:VersionsDir -Directory | Sort-Object Name -Descending | ForEach-Object {
+            $mark = if ($_.Name -eq ($state.currentVersion -replace '[^A-Za-z0-9.\-]', '_')) { '  <- atual' } else { '' }
+            $versionList.Items.Add($_.Name + $mark) | Out-Null
+        }
+    }
+    $docList.Items.Clear()
+    $docsDir = Join-Path $script:AppRoot 'docs'
+    if (Test-Path $docsDir) {
+        Get-ChildItem $docsDir -Filter '*.md' | Sort-Object Name | ForEach-Object { $docList.Items.Add($_.Name) | Out-Null }
+    }
+    $changelog = Join-Path $docsDir 'CHANGELOG.md'
+    if (Test-Path $changelog) { $newsBox.Text = Get-Content -Raw -Encoding UTF8 $changelog }
+    if ($script:LatestManifest -and $script:LatestManifest.latest.notes) {
+        $newsBox.Text = "Ultima versao do canal: $($script:LatestManifest.latest.version) - $($script:LatestManifest.latest.label)`r`n`r`n$($script:LatestManifest.latest.notes)`r`n`r`n---`r`n`r`n" + $newsBox.Text
+    }
+}
+
+function Invoke-Safe([scriptblock]$Action) {
+    try { & $Action } catch {
+        Write-Log "ERRO: $($_.Exception.Message)"
+        [Windows.Forms.MessageBox]::Show($_.Exception.Message, 'Full Dive Tech', 'OK', 'Error') | Out-Null
+    }
+    Refresh-Ui
+}
+
+$btnPlay.Add_Click({ Invoke-Safe { Start-CurrentGame } })
+$btnUpdate.Add_Click({ Invoke-Safe { Update-FromChannel $false | Out-Null } })
+$btnFolder.Add_Click({ Start-Process explorer.exe $script:DataRoot })
+$btnImport.Add_Click({
+    Invoke-Safe {
+        $dialog = New-Object Windows.Forms.OpenFileDialog
+        $dialog.Filter = 'Pacote do jogo (*.zip)|*.zip'
+        $dialog.Title = 'Escolha o zip da versao'
+        if ($dialog.ShowDialog() -eq 'OK') {
+            Add-Type -AssemblyName Microsoft.VisualBasic
+            $version = [Microsoft.VisualBasic.Interaction]::InputBox('Qual e a versao deste pacote? Ex.: 0.7.0', 'Full Dive Tech', '0.7.0')
+            if ($version) { Install-Package $dialog.FileName $version $null $null | Out-Null }
+        }
+    }
+})
+$btnUseVersion.Add_Click({
+    Invoke-Safe {
+        if ($versionList.SelectedItem) {
+            $selected = ([string]$versionList.SelectedItem) -replace '\s+<- atual$', ''
+            Set-CurrentVersion $selected
+        }
+    }
+})
+$btnRollback.Add_Click({
+    Invoke-Safe {
+        $state = Get-State
+        $previous = @($state.history | Where-Object { $_ }) | Select-Object -First 1
+        if (-not $previous) { throw 'Nao ha versao anterior registrada.' }
+        Set-CurrentVersion $previous
+    }
+})
+$btnSaveConfig.Add_Click({
+    Invoke-Safe {
+        $cfg = Get-Config
+        $cfg.channelUrl = $channelBox.Text.Trim()
+        $cfg.autoUpdate = $autoCheck.Checked
+        Save-Config $cfg
+        Write-Log 'Configuracoes salvas.'
+    }
+})
+$docList.Add_SelectedIndexChanged({
+    if ($docList.SelectedItem) {
+        $path = Join-Path (Join-Path $script:AppRoot 'docs') ([string]$docList.SelectedItem)
+        if (Test-Path $path) { $docBox.Text = Get-Content -Raw -Encoding UTF8 $path }
+    }
+})
+
+Refresh-Ui
+Write-Log 'Full Dive Tech aberto.'
+$form.Add_Shown({
+    $cfg = Get-Config
+    if ($cfg.channelUrl) {
+        Invoke-Safe {
+            if ($cfg.autoUpdate) { Update-FromChannel $false | Out-Null }
+            else {
+                $manifestData = Get-Manifest ([string]$cfg.channelUrl)
+                $script:LatestManifest = $manifestData
+                Write-Log "Ultima versao no canal: $($manifestData.latest.version)"
+            }
+        }
+    } else {
+        Write-Log 'Canal de atualizacao ainda nao configurado. Importe um zip local ou configure em Configuracoes.'
+    }
+})
+
+[void]$form.ShowDialog()
