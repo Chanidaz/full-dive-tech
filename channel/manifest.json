@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.7.0",
-    "label": "v7 personagem",
+    "version": "0.7.1",
+    "label": "v7.1 personagem",
     "date": "2026-12-06",
-    "notes": "Personagem anime jogavel, primeira/terceira pessoa, intencao no Espaco, soco/magia/rolar e clareirao de exploracao.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/2621450908371248/kk7rz8v8007sawtlm5czexh5/FullDive-0.7.0.zip",
-    "sha256": "1a42e66b704614ff837c5c3f79b7f0140539f7bda66835edf5e3946bad21f60e",
-    "sizeBytes": 96762282,
+    "notes": "Primeira pessoa corrigida: camera acompanha a cabeca e o corpo ao andar, sem o pescoco aparecendo na frente.",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/2337978680291151/kcpzacqytexbaurwuxxoy289/FullDive-0.7.1.zip",
+    "sha256": "f7c10ec76898f6d7921f8d3b3426479a7cf54157c4297318f577ba3a80938c3b",
+    "sizeBytes": 96762233,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }

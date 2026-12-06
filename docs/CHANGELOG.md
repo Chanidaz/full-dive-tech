@@ -13,6 +13,11 @@
 - Importar zip local, lista de versões instaladas e rollback.
 - Abas de novidades, documentação, configurações e registro.
 
+## Jogo 0.7.1 — v7.1 personagem — 06/12/2026
+- Primeira pessoa corrigida: a câmera agora acompanha o osso da cabeça,
+  seguindo a inclinação e o balanço do corpo ao andar e correr.
+  Antes ela ficava no centro do jogador e o pescoço aparecia na frente.
+
 ## Jogo 0.7.0 — v7 personagem — 06/12/2026
 - Personagem anime jogável (3 trocáveis nas teclas 1/2/3), primeira e
   terceira pessoa (V), corpo visível ao olhar para baixo.
