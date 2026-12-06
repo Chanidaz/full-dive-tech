@@ -30,6 +30,9 @@ $script:DefaultConfigPath = Join-Path $script:AppRoot 'config.json'
 $script:LatestManifest = $null
 $script:LogBox = $null
 $script:StatusLabel = $null
+$script:ProgressBar = $null
+$script:ProgressLabel = $null
+$script:GuiMode = $false
 
 foreach ($d in @($script:DataRoot, $script:VersionsDir, $script:CacheDir)) {
     if (-not (Test-Path $d)) { New-Item -ItemType Directory -Path $d -Force | Out-Null }
@@ -37,13 +40,25 @@ foreach ($d in @($script:DataRoot, $script:VersionsDir, $script:CacheDir)) {
 
 function Write-Log([string]$Message) {
     $line = "[{0}] {1}" -f (Get-Date -Format 'HH:mm:ss'), $Message
-    Write-Host $line
+    if (-not $script:GuiMode) { Write-Host $line }
     if ($script:LogBox) {
         $script:LogBox.AppendText($line + "`r`n")
         $script:LogBox.SelectionStart = $script:LogBox.Text.Length
         $script:LogBox.ScrollToCaret()
     }
     if ($script:StatusLabel) { $script:StatusLabel.Text = $Message }
+}
+
+function Set-Progress([int]$Percent) {
+    if ($script:ProgressBar) {
+        $script:ProgressBar.Value = [Math]::Max(0, [Math]::Min(100, $Percent))
+        $script:ProgressBar.Visible = $true
+    }
+    if ($script:ProgressLabel) {
+        $script:ProgressLabel.Text = "$Percent%"
+        $script:ProgressLabel.Visible = $true
+    }
+    if ($script:StatusLabel) { $script:StatusLabel.Text = "Baixando atualização..." }
 }
 
 function Read-JsonFile([string]$Path, $Default) {
@@ -96,7 +111,7 @@ function Compare-Version([string]$A, [string]$B) {
 }
 
 function Get-Manifest([string]$Source) {
-    if (-not $Source) { throw 'Nenhum canal configurado. Cole a URL do manifest.json em Configuracoes.' }
+    if (-not $Source) { throw 'Nenhum canal configurado. Cole a URL do manifest.json em Configurações.' }
     if ($Source -match '^https://') {
         Write-Log "Consultando canal: $Source"
         return Invoke-RestMethod -Uri $Source -UseBasicParsing -TimeoutSec 30
@@ -189,7 +204,7 @@ function Download-Package($Latest) {
         while ($job.JobState -in @('Transferring','Connecting','Queued','TransientError')) {
             if ($job.BytesTotal -gt 0) {
                 $pct = [Math]::Round(100 * $job.BytesTransferred / $job.BytesTotal)
-                Write-Log "Download: $pct%"
+                Set-Progress $pct
             }
             Start-Sleep -Milliseconds 700
             try { [System.Windows.Forms.Application]::DoEvents() } catch {}
@@ -265,15 +280,16 @@ if ($Check -or $Launch -or $InstallZip) {
 }
 
 # ---------- GUI ----------
+$script:GuiMode = $true
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
 
-$bg = [Drawing.Color]::FromArgb(16, 20, 32)
-$panel = [Drawing.Color]::FromArgb(28, 34, 52)
-$accent = [Drawing.Color]::FromArgb(255, 140, 66)
+$bg = [Drawing.Color]::FromArgb(13, 13, 18)
+$panel = [Drawing.Color]::FromArgb(26, 26, 34)
+$accent = [Drawing.Color]::FromArgb(255, 77, 94)
 $colorText = [Drawing.Color]::FromArgb(240, 242, 248)
-$muted = [Drawing.Color]::FromArgb(170, 178, 198)
+$muted = [Drawing.Color]::FromArgb(165, 165, 180)
 
 $form = New-Object Windows.Forms.Form
 $form.Text = 'Full Dive Tech'
@@ -292,7 +308,7 @@ $title.AutoSize = $true
 $form.Controls.Add($title)
 
 $subtitle = New-Object Windows.Forms.Label
-$subtitle.Text = 'Central de versoes, atualizacoes e documentacao do projeto Full Dive'
+$subtitle.Text = 'Central de versões, atualizações e documentação do projeto Full Dive'
 $subtitle.ForeColor = $muted
 $subtitle.Location = New-Object Drawing.Point(26, 56)
 $subtitle.AutoSize = $true
@@ -309,6 +325,26 @@ $script:StatusLabel.Size = New-Object Drawing.Size(950, 24)
 $script:StatusLabel.ForeColor = $muted
 $form.Controls.Add($script:StatusLabel)
 
+$script:ProgressBar = New-Object Windows.Forms.ProgressBar
+$script:ProgressBar.Location = New-Object Drawing.Point(26, 138)
+$script:ProgressBar.Size = New-Object Drawing.Size(880, 10)
+$script:ProgressBar.Minimum = 0
+$script:ProgressBar.Maximum = 100
+$script:ProgressBar.Value = 0
+$script:ProgressBar.Style = 'Continuous'
+$script:ProgressBar.ForeColor = $accent
+$script:ProgressBar.BackColor = $panel
+$script:ProgressBar.Visible = $false
+$form.Controls.Add($script:ProgressBar)
+
+$script:ProgressLabel = New-Object Windows.Forms.Label
+$script:ProgressLabel.Location = New-Object Drawing.Point(916, 130)
+$script:ProgressLabel.Size = New-Object Drawing.Size(60, 24)
+$script:ProgressLabel.ForeColor = $accent
+$script:ProgressLabel.Font = New-Object Drawing.Font('Segoe UI', 11, [Drawing.FontStyle]::Bold)
+$script:ProgressLabel.Visible = $false
+$form.Controls.Add($script:ProgressLabel)
+
 function New-Button([string]$Text, [int]$X, [int]$Y, [int]$W) {
     $b = New-Object Windows.Forms.Button
     $b.Text = $Text
@@ -321,24 +357,24 @@ function New-Button([string]$Text, [int]$X, [int]$Y, [int]$W) {
     return $b
 }
 
-$btnPlay = New-Button 'JOGAR' 26 142 170
+$btnPlay = New-Button 'JOGAR' 26 160 170
 $btnPlay.BackColor = $accent
 $btnPlay.ForeColor = [Drawing.Color]::Black
 $btnPlay.Font = New-Object Drawing.Font('Segoe UI', 12, [Drawing.FontStyle]::Bold)
 $form.Controls.Add($btnPlay)
 
-$btnUpdate = New-Button 'Verificar atualizacao' 210 142 210
+$btnUpdate = New-Button 'Verificar atualização' 210 160 210
 $form.Controls.Add($btnUpdate)
 
-$btnImport = New-Button 'Importar zip local' 434 142 190
+$btnImport = New-Button 'Importar zip local' 434 160 190
 $form.Controls.Add($btnImport)
 
-$btnFolder = New-Button 'Abrir pasta' 638 142 150
+$btnFolder = New-Button 'Abrir pasta' 638 160 150
 $form.Controls.Add($btnFolder)
 
 $tabs = New-Object Windows.Forms.TabControl
-$tabs.Location = New-Object Drawing.Point(26, 202)
-$tabs.Size = New-Object Drawing.Size(950, 420)
+$tabs.Location = New-Object Drawing.Point(26, 220)
+$tabs.Size = New-Object Drawing.Size(950, 402)
 $form.Controls.Add($tabs)
 
 function New-Tab([string]$Text) {
@@ -363,20 +399,20 @@ $newsBox.Font = New-Object Drawing.Font('Consolas', 10)
 $pageNews.Controls.Add($newsBox)
 
 # Aba versoes
-$pageVersions = New-Tab 'Versoes instaladas'
+$pageVersions = New-Tab 'Versões instaladas'
 $versionList = New-Object Windows.Forms.ListBox
 $versionList.Location = New-Object Drawing.Point(12, 12)
 $versionList.Size = New-Object Drawing.Size(560, 330)
 $versionList.BackColor = $bg
 $versionList.ForeColor = $colorText
 $pageVersions.Controls.Add($versionList)
-$btnUseVersion = New-Button 'Usar versao selecionada' 590 12 250
+$btnUseVersion = New-Button 'Usar versão selecionada' 590 12 250
 $pageVersions.Controls.Add($btnUseVersion)
 $btnRollback = New-Button 'Voltar para anterior' 590 66 250
 $pageVersions.Controls.Add($btnRollback)
 
 # Aba documentacao
-$pageDocs = New-Tab 'Documentacao'
+$pageDocs = New-Tab 'Documentação'
 $docList = New-Object Windows.Forms.ListBox
 $docList.Location = New-Object Drawing.Point(12, 12)
 $docList.Size = New-Object Drawing.Size(240, 330)
@@ -395,9 +431,9 @@ $docBox.Font = New-Object Drawing.Font('Consolas', 9.5)
 $pageDocs.Controls.Add($docBox)
 
 # Aba configuracoes
-$pageConfig = New-Tab 'Configuracoes'
+$pageConfig = New-Tab 'Configurações'
 $cfgLabel = New-Object Windows.Forms.Label
-$cfgLabel.Text = 'URL do canal de atualizacao (manifest.json HTTPS):'
+$cfgLabel.Text = 'URL do canal de atualização (manifest.json HTTPS):'
 $cfgLabel.Location = New-Object Drawing.Point(12, 16)
 $cfgLabel.AutoSize = $true
 $pageConfig.Controls.Add($cfgLabel)
@@ -406,11 +442,11 @@ $channelBox.Location = New-Object Drawing.Point(12, 44)
 $channelBox.Size = New-Object Drawing.Size(900, 28)
 $pageConfig.Controls.Add($channelBox)
 $autoCheck = New-Object Windows.Forms.CheckBox
-$autoCheck.Text = 'Baixar e instalar atualizacoes automaticamente ao abrir'
+$autoCheck.Text = 'Baixar e instalar atualizações automaticamente ao abrir'
 $autoCheck.Location = New-Object Drawing.Point(12, 88)
 $autoCheck.AutoSize = $true
 $pageConfig.Controls.Add($autoCheck)
-$btnSaveConfig = New-Button 'Salvar configuracoes' 12 124 240
+$btnSaveConfig = New-Button 'Salvar configurações' 12 124 240
 $pageConfig.Controls.Add($btnSaveConfig)
 $cfgHint = New-Object Windows.Forms.Label
 $cfgHint.Text = 'O canal e publicado pelo Muse: manifest.json + pacote .zip com SHA-256. Sem canal, use "Importar zip local".'
@@ -435,7 +471,7 @@ function Refresh-Ui {
     $state = Get-State
     $cfg = Get-Config
     $current = if ($state.currentVersion) { $state.currentVersion } else { 'nenhuma' }
-    $script:VersionLabel.Text = "Versao instalada: $current    Canal: $($cfg.channelName)"
+    $script:VersionLabel.Text = "Versão instalada: $current    Canal: $($cfg.channelName)"
     $channelBox.Text = [string]$cfg.channelUrl
     $autoCheck.Checked = [bool]$cfg.autoUpdate
     $versionList.Items.Clear()
@@ -502,7 +538,7 @@ $btnSaveConfig.Add_Click({
         $cfg.channelUrl = $channelBox.Text.Trim()
         $cfg.autoUpdate = $autoCheck.Checked
         Save-Config $cfg
-        Write-Log 'Configuracoes salvas.'
+        Write-Log 'Configurações salvas.'
     }
 })
 $docList.Add_SelectedIndexChanged({
@@ -526,7 +562,7 @@ $form.Add_Shown({
             }
         }
     } else {
-        Write-Log 'Canal de atualizacao ainda nao configurado. Importe um zip local ou configure em Configuracoes.'
+        Write-Log 'Canal de atualizacao ainda nao configurado. Importe um zip local ou configure em Configurações.'
     }
 })
 

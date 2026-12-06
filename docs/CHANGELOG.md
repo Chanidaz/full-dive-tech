@@ -1,5 +1,10 @@
 # Changelog
 
+## Full Dive Tech 0.2.0 — 06/12/2026
+- Sem janela de prompt separada: tudo acontece dentro do app.
+- Download mostra só uma barra com a porcentagem crescendo, sem lista.
+- Visual mais bonito: fundo preto profundo, painéis escuros e destaque coral.
+
 ## Full Dive Tech 0.1.0 — 06/12/2026
 - Novo gerenciador de versões do projeto.
 - Verifica canal de atualização (manifest.json HTTPS), baixa com progresso,

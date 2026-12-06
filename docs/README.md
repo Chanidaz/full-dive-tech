@@ -29,7 +29,7 @@ do jogo dentro da pasta da versão instalada.
 
 ## Estado atual
 
-- Gerenciador: v0.1.0 (este pacote).
+- Gerenciador: v0.2.0 (este pacote).
 - Jogo mais recente conhecido: **v7 personagem (0.7.0)**.
 - Canal remoto: ainda não conectado — falta escolher/conectar onde o Muse
   publica (ex.: GitHub Releases). Até lá, importar zip local funciona.
