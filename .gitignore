@@ -1,0 +1,15 @@
+# Pacotes do jogo sao publicados fora do repositorio (link no manifest)
+releases/
+*.zip
+*.exe
+*.pck
+
+# Estado local do gerenciador
+state.json
+cache/
+versions/
+
+# Segredos nunca entram no canal
+.env
+*.key
+*.token
