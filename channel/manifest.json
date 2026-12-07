@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.9.1",
-    "label": "v0.9.1 Polimento Cidade Celeste",
+    "version": "0.9.2",
+    "label": "v0.9.2 Ponte e Detalhes",
     "date": "2026-12-07",
-    "notes": "Colinas com colisão, câmera sem entrar no terreno, rio vivo com vadeio e natação, casas assentadas no declive e ponte livre.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/3159093034442755/000ayjsq70i4c1v5ni2fb4o5/FullDive-0.9.1.zip",
-    "sha256": "31e386baf7c9abf760be75b95ef15642a642cbe78d047182e41e7e1de608b2b3",
-    "sizeBytes": 96851684,
+    "notes": "Ponte em arco continuo sem degrau, camera fora da parede entre casas, arbustos com volume, sem ilha flutuante escura, espuma colada na agua.",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/1871664850578572/61bb825osgfmm0l50q3psn0z/FullDive-0.9.2.zip",
+    "sha256": "d96e2c8215eb3460d413b175a5182752397792b1dd7384d10ad41fd94d508c4e",
+    "sizeBytes": 96850655,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }

@@ -13,6 +13,13 @@
 - Importar zip local, lista de versões instaladas e rollback.
 - Abas de novidades, documentação, configurações e registro.
 
+## Jogo 0.9.2 — Ponte e Detalhes — 07/12/2026
+- Ponte em arco contínuo com tábuas acompanhando a inclinação: acabou a ponte-escada.
+- Câmera não entra mais na parede no vão entre as casas perto do rio.
+- Arbustos com volume de verdade, sem disco achatado no gramado.
+- Ilhas flutuantes escuras removidas do céu.
+- Espuma do rio colada na água, sem plano flutuante na margem.
+
 ## Jogo 0.9.1 — Polimento Cidade Celeste — 07/12/2026
 - Colinas com colisão de verdade e câmera que não entra no terreno nem nas casas.
 - Rio vivo: água com brilho e movimento, espuma na margem, vadeio e natação.
