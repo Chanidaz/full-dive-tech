@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.10.1",
-    "label": "v0.10.1 Faxina da Vila",
+    "version": "0.11.0",
+    "label": "v0.11.0 Rua da Vila Sakura",
     "date": "2026-12-07",
-    "notes": "Faxina visual: centro da vila limpo, sem arvore/arbusto dentro de construcao, sem tora saindo do telhado.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/1994402051936611/wagkuoumbtkdsmewjkc4ojdo/FullDive-0.10.1.zip",
-    "sha256": "4e90a061bb9f174d93127d6f57ec5701e139562119aba4d945f3846e3562cfbc",
-    "sizeBytes": 96892108,
+    "notes": "Rua de paralelepipedo na vila, telhado limpo sem tora, cidade inicial estilo VRMMO.",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/2303001683627476/vncytfnrbzz0niq3tsn3f5vc/FullDive-0.11.0.zip",
+    "sha256": "15393ef70683bc8b66696ce24223e917e32fafb829eb61515aed0b8d822cc9c9",
+    "sizeBytes": 96894820,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }

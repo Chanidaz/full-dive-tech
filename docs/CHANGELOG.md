@@ -1,5 +1,14 @@
 # Changelog
 
+## Jogo 0.11.0 — Rua da Vila Sakura — 07/12/2026
+- Rua de verdade na vila: paralelepípedo desenhado com calçada e meio-fio,
+  ligando praça, rua da vila e ponte; praça no mesmo calçamento.
+- Telhado limpo: sem tora/cumeeira de madeira atravessada, chaminé menor
+  integrada, cumeeira de telha discreta.
+- Cidade inicial estilo VRMMO: placa no cruzamento, bandeiras coloridas na
+  rua, lampiões e barracas compondo o hub, sem poluição.
+- Gameplay da 0.10 intacto: slimes, Rei Gelatina, pulo, interiores, combate.
+
 ## Jogo 0.10.1 — Faxina da Vila — 07/12/2026
 - Faxina visual: zonas de exclusão ao redor de casas, igreja, moinho, praça
   e barracas — árvores, arbustos, pedras e detalhe de chão não nascem mais
