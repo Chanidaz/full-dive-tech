@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.10.0",
-    "label": "v0.10 Planícies Vivas",
+    "version": "0.10.1",
+    "label": "v0.10.1 Faxina da Vila",
     "date": "2026-12-07",
-    "notes": "Slimes e Rei Gelatina nas Planicies, combate com XP/moedas, pulo no Ctrl, step-up, ponte pelo centro, colisoes auditadas e interiores mobiliados nas casas e na igreja.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/1727570542298909/3bnjusmxhxlecrk182uwjr0j/FullDive-0.10.0.zip",
-    "sha256": "8bf7cf09f8c1b11145840ad98b557192a5a4643bafa6f3467a061152c6c4a1bf",
-    "sizeBytes": 96889149,
+    "notes": "Faxina visual: centro da vila limpo, sem arvore/arbusto dentro de construcao, sem tora saindo do telhado.",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/1147941271451158/awer0pxoozoeff79p4p2esxf/FullDive-0.10.1.zip",
+    "sha256": "9aaeeb6514dc4267405aec28e2597d326e604a17eb32fb9ad16eef44e2763c9c",
+    "sizeBytes": 96892115,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }

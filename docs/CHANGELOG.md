@@ -1,5 +1,15 @@
 # Changelog
 
+## Jogo 0.10.1 — Faxina da Vila — 07/12/2026
+- Faxina visual: zonas de exclusão ao redor de casas, igreja, moinho, praça
+  e barracas — árvores, arbustos, pedras e detalhe de chão não nascem mais
+  dentro nem encostados em construção.
+- Centro da vila respirando: menos arbusto/grama/pétala/pedrinha empilhados
+  na rua, cercas internas removidas, pedras de caminho menores e espaçadas.
+- Cumeeira do telhado contida (sem tora saindo do topo das casas) e árvores
+  fixas reposicionadas para fora das construções.
+- Conteúdo da 0.10.0 intacto: slimes, Rei Gelatina, pulo, interiores, combate.
+
 ## Full Dive Tech 0.2.0 — 06/12/2026
 - Sem janela de prompt separada: tudo acontece dentro do app.
 - Download mostra só uma barra com a porcentagem crescendo, sem lista.
