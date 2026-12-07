@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.9.0",
-    "label": "v0.9 Expansao Cidade Celeste",
+    "version": "0.9.1",
+    "label": "v0.9.1 Polimento Cidade Celeste",
     "date": "2026-12-07",
-    "notes": "Mapa maior com relevo, vila, igreja, moinho, rio e ponte, grama macia, som ambiente, NPCs diferenciados, personalizacao no P, inventario no Tab e hotbar estilizada.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/1831307872334051/xs77qqh1x5v89g768r5tmzer/FullDive-0.9.0.zip",
-    "sha256": "1793da7af567a4ad9978fa922b49660fa686dfb34d023d6b4619135ea00bbbb2",
-    "sizeBytes": 96831701,
+    "notes": "Colinas com colisão, câmera sem entrar no terreno, rio vivo com vadeio e natação, casas assentadas no declive e ponte livre.",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/3159093034442755/000ayjsq70i4c1v5ni2fb4o5/FullDive-0.9.1.zip",
+    "sha256": "31e386baf7c9abf760be75b95ef15642a642cbe78d047182e41e7e1de608b2b3",
+    "sizeBytes": 96851684,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }

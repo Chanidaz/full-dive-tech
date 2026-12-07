@@ -13,6 +13,13 @@
 - Importar zip local, lista de versões instaladas e rollback.
 - Abas de novidades, documentação, configurações e registro.
 
+## Jogo 0.9.1 — Polimento Cidade Celeste — 07/12/2026
+- Colinas com colisão de verdade e câmera que não entra no terreno nem nas casas.
+- Rio vivo: água com brilho e movimento, espuma na margem, vadeio e natação.
+- Casas assentadas no declive, tons quentes, igreja com vitrais coloridos.
+- Casa removida da frente da ponte: travessia praça → vila → ponte → igreja livre.
+- Mais grama macia, flores e detalhe nas encostas e margens.
+
 ## Jogo 0.9.0 — Expansão Cidade Celeste — 07/12/2026
 - Mapa maior com relevo real, vila com 11 casas, igreja, moinho, rio e ponte.
 - Grama macia em tufos, flores, pétalas, árvores e rochedos texturizados.
