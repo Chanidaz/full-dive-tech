@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.8.0",
-    "label": "v0.8 Primeiros Passos",
+    "version": "0.9.0",
+    "label": "v0.9 Expansao Cidade Celeste",
     "date": "2026-12-07",
-    "notes": "NPCs na praca com conversa no E, missao de teste Primeiros Passos, HUD com HP/MP, hotbar e minimapa.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/29804207842596032/lm55cnme9m43xczi20t715jv/FullDive-0.8.0.zip",
-    "sha256": "aea028fa26b1cd7a5673f9675a35257fc54ebe134f14128aec0019eb2e64c056",
-    "sizeBytes": 96769162,
+    "notes": "Mapa maior com relevo, vila, igreja, moinho, rio e ponte, grama macia, som ambiente, NPCs diferenciados, personalizacao no P, inventario no Tab e hotbar estilizada.",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/1831307872334051/xs77qqh1x5v89g768r5tmzer/FullDive-0.9.0.zip",
+    "sha256": "1793da7af567a4ad9978fa922b49660fa686dfb34d023d6b4619135ea00bbbb2",
+    "sizeBytes": 96831701,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }

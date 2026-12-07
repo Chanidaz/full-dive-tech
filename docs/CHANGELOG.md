@@ -13,6 +13,12 @@
 - Importar zip local, lista de versões instaladas e rollback.
 - Abas de novidades, documentação, configurações e registro.
 
+## Jogo 0.9.0 — Expansão Cidade Celeste — 07/12/2026
+- Mapa maior com relevo real, vila com 11 casas, igreja, moinho, rio e ponte.
+- Grama macia em tufos, flores, pétalas, árvores e rochedos texturizados.
+- Som ambiente, passos, efeitos e blips de diálogo por NPC.
+- NPCs diferenciados, personalização no P, inventário no Tab e hotbar de habilidades estilizada.
+
 ## Jogo 0.8.0 — Primeiros Passos — 06/12/2026
 - 3 NPCs anime na praça (Mira, Luna e Ren) com nome flutuante e conversa no E.
 - Missão única de teste "Primeiros Passos": conversar com a Mira, treinar no
