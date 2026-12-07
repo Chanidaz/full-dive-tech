@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.7.1",
-    "label": "v7.1 personagem",
-    "date": "2026-12-06",
-    "notes": "Primeira pessoa corrigida: camera acompanha a cabeca e o corpo ao andar, sem o pescoco aparecendo na frente.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/2337978680291151/kcpzacqytexbaurwuxxoy289/FullDive-0.7.1.zip",
-    "sha256": "f7c10ec76898f6d7921f8d3b3426479a7cf54157c4297318f577ba3a80938c3b",
-    "sizeBytes": 96762233,
+    "version": "0.8.0",
+    "label": "v0.8 Primeiros Passos",
+    "date": "2026-12-07",
+    "notes": "NPCs na praca com conversa no E, missao de teste Primeiros Passos, HUD com HP/MP, hotbar e minimapa.",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/29804207842596032/lm55cnme9m43xczi20t715jv/FullDive-0.8.0.zip",
+    "sha256": "aea028fa26b1cd7a5673f9675a35257fc54ebe134f14128aec0019eb2e64c056",
+    "sizeBytes": 96769162,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }

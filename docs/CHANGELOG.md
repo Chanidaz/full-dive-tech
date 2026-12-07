@@ -13,6 +13,13 @@
 - Importar zip local, lista de versões instaladas e rollback.
 - Abas de novidades, documentação, configurações e registro.
 
+## Jogo 0.8.0 — Primeiros Passos — 06/12/2026
+- 3 NPCs anime na praça (Mira, Luna e Ren) com nome flutuante e conversa no E.
+- Missão única de teste "Primeiros Passos": conversar com a Mira, treinar no
+  boneco (0/3) e concluir com +100 XP e nível 2. Mundo continua livre.
+- HUD de RPG: HP/MP e nível, hotbar de 5 slots, minimapa circular.
+- Caminho de pedras até a praça, sakuras mais rosas, céu e luz mais vibrantes.
+
 ## Jogo 0.7.1 — v7.1 personagem — 06/12/2026
 - Primeira pessoa corrigida: a câmera agora acompanha o osso da cabeça,
   seguindo a inclinação e o balanço do corpo ao andar e correr.
