@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.9.2",
-    "label": "v0.9.2 Ponte e Detalhes",
+    "version": "0.10.0",
+    "label": "v0.10 Planícies Vivas",
     "date": "2026-12-07",
-    "notes": "Ponte em arco continuo sem degrau, camera fora da parede entre casas, arbustos com volume, sem ilha flutuante escura, espuma colada na agua.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/1871664850578572/61bb825osgfmm0l50q3psn0z/FullDive-0.9.2.zip",
-    "sha256": "d96e2c8215eb3460d413b175a5182752397792b1dd7384d10ad41fd94d508c4e",
-    "sizeBytes": 96850655,
+    "notes": "Slimes e Rei Gelatina nas Planicies, combate com XP/moedas, pulo no Ctrl, step-up, ponte pelo centro, colisoes auditadas e interiores mobiliados nas casas e na igreja.",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/1727570542298909/3bnjusmxhxlecrk182uwjr0j/FullDive-0.10.0.zip",
+    "sha256": "8bf7cf09f8c1b11145840ad98b557192a5a4643bafa6f3467a061152c6c4a1bf",
+    "sizeBytes": 96889149,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }

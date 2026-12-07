@@ -13,6 +13,21 @@
 - Importar zip local, lista de versões instaladas e rollback.
 - Abas de novidades, documentação, configurações e registro.
 
+## Jogo 0.10.0 — Planícies Vivas — 07/12/2026
+- Primeiro loop de jogo de verdade: slimes vivos nas Planícies com IA
+  (vagueia, percebe, persegue pulando, investida telegrafada), combate com
+  dano flutuante, hitstop, knockback, barra de HP, drops de moeda/poção,
+  XP/nível e moedas no HUD. Morte renasce na praça sem punição pesada.
+- Mini-chefe opcional Rei Gelatina (sudoeste): pulos, investida e onda de
+  choque telegrafada.
+- Pulo de verdade (Ctrl ou botão direito, segurando a intenção no Espaço),
+  step-up automático em objetos baixos e entrada da ponte pelo centro.
+- Auditoria de colisão andando: cercas e corrimãos agora colidem; casas,
+  igreja, árvores, pedras, barracas, lanternas, moinho e boneco conferidos.
+- Interiores visitáveis: casas da vila e igreja com porta que abre ao
+  aproximar, piso/teto, móveis (mesa, cadeiras, cama, estante, lareira,
+  tapete), bancos/altar/vitrais na igreja e colisão interna.
+
 ## Jogo 0.9.2 — Ponte e Detalhes — 07/12/2026
 - Ponte em arco contínuo com tábuas acompanhando a inclinação: acabou a ponte-escada.
 - Câmera não entra mais na parede no vão entre as casas perto do rio.
