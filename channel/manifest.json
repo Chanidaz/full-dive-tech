@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.11.0",
-    "label": "v0.11.0 Rua da Vila Sakura",
+    "version": "0.12.0",
+    "label": "v0.12.0 Auditoria Andando",
     "date": "2026-12-07",
-    "notes": "Rua de paralelepipedo na vila, telhado limpo sem tora, cidade inicial estilo VRMMO.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/1055394784269712/5gfvkjuwearwfw5vpxgrui8e/FullDive-0.11.0.zip",
-    "sha256": "94134a17235367a17b85f951c51c3c094c21c6dd1690e75764e2fdf27aed4f74",
-    "sizeBytes": 96894727,
+    "notes": "Playtest andando o mapa inteiro; casas das pontas, caminho da igreja, margem do rio e cabeceiras da ponte corrigidos.",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/1089364924117326/s5oud3it4ife8rlzxmr7v2tc/FullDive-0.12.0.zip",
+    "sha256": "4e0bfb96929eb752f35b409971810f808860737cb953d1ba2252683fd9c00bc4",
+    "sizeBytes": 96900381,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }

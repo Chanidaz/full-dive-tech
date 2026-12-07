@@ -1,5 +1,15 @@
 # Changelog
 
+## Jogo 0.12.0 — Auditoria Andando — 07/12/2026
+- Playtest andando o mapa inteiro (92 trechos, ~1 km): praça, torii,
+  planícies, Rei Gelatina, encostas, rua, todas as 11 casas por dentro,
+  ponte, igreja por dentro, moinho e rio.
+- Casas das pontas da rua reposicionadas: a porta abria para dentro da
+  casa vizinha e as pegadas se sobrepunham.
+- Pedra removida do caminho da igreja; caminho contorna a parede oeste.
+- Margem do rio mais suave para sair da água andando; cabeceiras da
+  ponte sem cova-armadilha embaixo do deck.
+
 ## Jogo 0.11.0 — Rua da Vila Sakura — 07/12/2026
 - Rua de verdade na vila: paralelepípedo desenhado com calçada e meio-fio,
   ligando praça, rua da vila e ponte; praça no mesmo calçamento.
