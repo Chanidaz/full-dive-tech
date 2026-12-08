@@ -1,5 +1,19 @@
 # Changelog
 
+## Jogo 0.14.0 — Rio e Espada — 08/12/2026
+- Rio fundo de verdade: 1,77 m no centro (antes 1,17 m numa faixa estreita,
+  a natacao quase nunca engatava), agua no peito, animacao de nadar e
+  velocidade de nado maior que andar.
+- Espada empunhada: lamina pra frente/cima presa a mao direita, animacao
+  Sword_Attack no ataque e Sword_Idle em repouso, visivel em 1a/3a pessoa.
+- Hotbar estilo Minecraft: 9 slots numerados de ITENS (espada, pocao, capa),
+  1-9/roda seleciona, botao direito usa, Tab coloca item no slot. Magia,
+  soco e rolar continuam em teclas proprias fora da hotbar.
+- Tela inicial: titulo, Jogar, Criar personagem, personagens padrao
+  masculino/feminino (skip), Configuracoes e Sair, com a vila ao fundo.
+- Playtest jogando na RX 580 (--fd-play): criacao, moradores em horarios
+  diferentes, casa, menu/rebind, rio nadando, slime e Rei Gelatina.
+
 ## Gerenciador 0.3.0 — Abertura a prova de erro — 08/12/2026
 - Janela abre antes de qualquer rede; verificacao de atualizacao roda depois, com timeout.
 - Instancia antiga travada sem janela e encerrada ao abrir de novo; se ja estiver aberto, avisa.

@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.13.1",
-    "label": "v0.13.1 Vila Leve",
+    "version": "0.14.0",
+    "label": "v0.14.0 Rio e Espada",
     "date": "2026-12-08",
-    "notes": "Otimizacao: bench RX 580 de 22,6 para 31-35 fps medios. Moradores animam por distancia, sombra e detalhe mais baratos.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/2448056902394261/cgya1llaw32jza8obs3jigfk/FullDive-0.13.1.zip",
-    "sha256": "44ddd9c38e8973d7c7a43bc230c653b207659c6b50a0b9a50099520f7aca328a",
-    "sizeBytes": 98776046,
+    "notes": "Rio fundo e natacao de verdade, espada empunhada com animacao, hotbar de itens estilo Minecraft, tela inicial e personagem padrao (skip).",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/4627318680862270/f8thr6wzozzoy8amcgc5l4bo/FullDive-0.14.0.zip",
+    "sha256": "ea3a4db2eddce21cafda22d2f7d20284118e9797b89e8faa3bf4ee7705344e40",
+    "sizeBytes": 98787155,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }
