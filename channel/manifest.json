@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.14.1",
-    "label": "v0.14.1 Capa de Tecido",
+    "version": "0.14.2",
+    "label": "v0.14.2 Grama Shader",
     "date": "2026-12-08",
-    "notes": "Capa de tecido com fisica simples presa nos ombros (acabou a caixa azul), HUD limpo na referencia (retrato+Lv+HP/MP, missao, minimapa, hotbar 5 slots, dicas) e paleta anime viva.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/1155380614060105/14e572pxz5ljpc8ai2xlt83w/FullDive-0.14.1.zip",
-    "sha256": "e3e14e5e7d537d087a955d66c0f720ed47cc6793a1ec6fa1e9fdcdf3ba682a0a",
-    "sizeBytes": 98796647,
+    "notes": "Grama com shader por cima da base rudimentar (estilo shader de Minecraft): variacao de cor por ruido, rajadas de vento clareando e balancando os tufos, transicao suave grama/caminho. Nome do protagonista criado junto do personagem (padroes Renji/Yuna).",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/1650138203792054/btio3vn1f0zbre9vmjmcrdtt/FullDive-0.14.2.zip",
+    "sha256": "6a9d57b9192c865721720d9f6f332c1447ab874b5c10df39acaf56f2b2f3373d",
+    "sizeBytes": 98799296,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }

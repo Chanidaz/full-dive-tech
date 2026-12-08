@@ -1,5 +1,14 @@
 # Changelog
 
+## Jogo 0.14.2 — Grama Shader — 08/12/2026
+- Grama com shader por cima da base rudimentar (ideia do Vinicios, estilo
+  shader de Minecraft): variacao de cor por ruido no mundo, rajadas de
+  vento clareando faixas e balancando os tufos na mesma fase, raiz
+  escura/ponta clara, brilho de borda, transicao suave grama/caminho.
+  Shader muda cor/luz/movimento, nao cria geometria nova.
+- Nome do protagonista criado junto do personagem: campo na criacao,
+  HUD com nome + Lv, salvo; padroes Renji (masculino) e Yuna (feminino).
+
 ## Jogo 0.14.1 — Capa de Tecido — 08/12/2026
 - Capa refeita: tecido com fisica simples (grade de pontos) preso nos
   ombros, caimento e ondulacao, voa ao correr e balanca no ataque.
