@@ -1,5 +1,15 @@
 # Changelog
 
+## Jogo 0.14.1 — Capa de Tecido — 08/12/2026
+- Capa refeita: tecido com fisica simples (grade de pontos) preso nos
+  ombros, caimento e ondulacao, voa ao correr e balanca no ataque.
+  Acabou a caixa azul com barra dourada.
+- HUD limpo como a referencia: retrato + Lv + HP/MP inferior esquerdo,
+  missao superior esquerdo, minimapa redondo, hotbar 5 slots de itens,
+  dicas de tecla inferior direito.
+- Paleta/iluminacao vivas anime: ceu azul, saturacao, grama verde viva,
+  sakura rosa forte. Sem o vale gigante da arte conceitual.
+
 ## Jogo 0.14.0 — Rio e Espada — 08/12/2026
 - Rio fundo de verdade: 1,77 m no centro (antes 1,17 m numa faixa estreita,
   a natacao quase nunca engatava), agua no peito, animacao de nadar e

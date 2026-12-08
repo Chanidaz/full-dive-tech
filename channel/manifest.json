@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.14.0",
-    "label": "v0.14.0 Rio e Espada",
+    "version": "0.14.1",
+    "label": "v0.14.1 Capa de Tecido",
     "date": "2026-12-08",
-    "notes": "Rio fundo e natacao de verdade, espada empunhada com animacao, hotbar de itens estilo Minecraft, tela inicial e personagem padrao (skip).",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/4627318680862270/f8thr6wzozzoy8amcgc5l4bo/FullDive-0.14.0.zip",
-    "sha256": "ea3a4db2eddce21cafda22d2f7d20284118e9797b89e8faa3bf4ee7705344e40",
-    "sizeBytes": 98787155,
+    "notes": "Capa de tecido com fisica simples presa nos ombros (acabou a caixa azul), HUD limpo na referencia (retrato+Lv+HP/MP, missao, minimapa, hotbar 5 slots, dicas) e paleta anime viva.",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/1155380614060105/14e572pxz5ljpc8ai2xlt83w/FullDive-0.14.1.zip",
+    "sha256": "e3e14e5e7d537d087a955d66c0f720ed47cc6793a1ec6fa1e9fdcdf3ba682a0a",
+    "sizeBytes": 98796647,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }
