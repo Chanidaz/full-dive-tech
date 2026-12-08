@@ -1,5 +1,13 @@
 # Changelog
 
+## Jogo 0.12.3 — Audio e Menu — 08/12/2026
+- Audio novo: efeitos reais Kenney CC0 (passos, combate, UI, moeda,
+  portas), ambiente de vento/agua/passaros filtrado e normalizado, e
+  voz pt-BR de verdade para Mira, Luna e Ren nos dialogos.
+- Menu ESC estilo MMO, sem pausar o jogo: volumes (geral, efeitos,
+  voz), sensibilidade do mouse, qualidade, tela cheia, controles,
+  voltar para a praca e sair. Configuracoes ficam salvas no PC.
+
 ## Jogo 0.12.2 — Fisica Estavel — 07/12/2026
 - Fisica independente de FPS: inimigos, projeteis e portas agora rodam no
   tick de fisica fixo (antes dependiam do FPS de render e o comportamento
