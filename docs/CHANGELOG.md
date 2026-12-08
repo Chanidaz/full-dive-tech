@@ -1,5 +1,10 @@
 # Changelog
 
+## Jogo 0.12.4 — Menu em Abas — 08/12/2026
+- Menu ESC separado em abas: Configuracoes (Audio, Video com qualidade/resolucao/tela cheia, Jogo) e Teclas.
+- Teclas reatribuiveis: clique na acao e pressione a nova tecla; conflito troca as duas, ESC continua fixo, botao restaura o padrao. Tudo salvo no PC.
+
+
 ## Jogo 0.12.3 — Audio e Menu — 08/12/2026
 - Audio novo: efeitos reais Kenney CC0 (passos, combate, UI, moeda,
   portas), ambiente de vento/agua/passaros filtrado e normalizado, e

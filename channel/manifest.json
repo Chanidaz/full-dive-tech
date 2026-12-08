@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.12.3",
-    "label": "v0.12.3 Audio e Menu",
+    "version": "0.12.4",
+    "label": "v0.12.4 Menu em Abas",
     "date": "2026-12-08",
-    "notes": "Audio real Kenney CC0, voz pt-BR dos NPCs e menu ESC sem pausar o jogo.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/2228702204409574/b6ouqhyvrd7v28m5zozrregn/FullDive-0.12.3.zip",
-    "sha256": "1e7064bd2e79826b626867222ff4b3eceaef5d3202a5226985207002bd4c2c2c",
-    "sizeBytes": 98051240,
+    "notes": "Menu ESC em abas: Configuracoes (audio, video, jogo) e Teclas reatribuiveis com troca em conflito e restaurar padrao.",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/40415707214743422/x7l65uobioctory12xngdoe8/FullDive-0.12.4.zip",
+    "sha256": "3671c391cc05662860fec184655efa4928b2697511fd11cb67dfdeac8fda2261",
+    "sizeBytes": 98057894,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }
