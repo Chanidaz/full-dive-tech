@@ -1,5 +1,10 @@
 # Changelog
 
+## Jogo 0.12.1 — Margem do Rio — 07/12/2026
+- Saída do rio andando corrigida: a rampa da margem até o terraço das
+  casas era íngreme demais e travava dependendo do frame; agora é suave
+  e robusta (auditoria andando 92/92 na VM e na RX 580).
+
 ## Jogo 0.12.0 — Auditoria Andando — 07/12/2026
 - Playtest andando o mapa inteiro (92 trechos, ~1 km): praça, torii,
   planícies, Rei Gelatina, encostas, rua, todas as 11 casas por dentro,

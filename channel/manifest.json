@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.12.0",
-    "label": "v0.12.0 Auditoria Andando",
-    "date": "2026-12-07",
-    "notes": "Playtest andando o mapa inteiro; casas das pontas, caminho da igreja, margem do rio e cabeceiras da ponte corrigidos.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/1089364924117326/s5oud3it4ife8rlzxmr7v2tc/FullDive-0.12.0.zip",
-    "sha256": "4e0bfb96929eb752f35b409971810f808860737cb953d1ba2252683fd9c00bc4",
-    "sizeBytes": 96900381,
+    "version": "0.12.1",
+    "label": "v0.12.1 Margem do Rio",
+    "date": "2026-12-08",
+    "notes": "Saida do rio andando corrigida: rampa da margem suave, cerca fora da saida, auditoria andando 92/92 na VM e na RX 580.",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/29560793146888391/k9nfkowcv6zdk78igom4mt6b/FullDive-0.12.1.zip",
+    "sha256": "18fd660beb9e5fa2611fd2ed87a893d44f6fd84f99a6f6704ef4329d5659bb3e",
+    "sizeBytes": 96900203,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }
