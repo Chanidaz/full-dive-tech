@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.12.4",
-    "label": "v0.12.4 Menu em Abas",
+    "version": "0.13.0",
+    "label": "v0.13.0 Vila Viva",
     "date": "2026-12-08",
-    "notes": "Menu ESC em abas: Configuracoes (audio, video, jogo) e Teclas reatribuiveis com troca em conflito e restaurar padrao.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/40415707214743422/x7l65uobioctory12xngdoe8/FullDive-0.12.4.zip",
-    "sha256": "3671c391cc05662860fec184655efa4928b2697511fd11cb67dfdeac8fda2261",
-    "sizeBytes": 98057894,
+    "notes": "Criacao de personagem unico com nome, 6 moradores novos com rotina diaria e voz, ciclo do dia, otimizacao de desempenho, qualidade com efeito real e correcao de glitches (lanterna e janelas).",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/1731258255331752/8yrlgw0mysc3c8ynkfnhkylx/FullDive-0.13.0.zip",
+    "sha256": "2598670dcb2a94e252926e80c0bb1dfe88e4e39b93fdcf58ab79e25bbf460805",
+    "sizeBytes": 98772147,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }

@@ -1,5 +1,21 @@
 # Changelog
 
+## Gerenciador 0.3.0 — Abertura a prova de erro — 08/12/2026
+- Janela abre antes de qualquer rede; verificacao de atualizacao roda depois, com timeout.
+- Instancia antiga travada sem janela e encerrada ao abrir de novo; se ja estiver aberto, avisa.
+- Config/state corrompidos ganham backup e voltam ao padrao, sem travar a abertura.
+- Download sem progresso por 60s e cancelado e tenta direto; pacote ja baixado e reaproveitado.
+- Erros sao registrados em %LOCALAPPDATA%\FullDiveTech\logs\fulldivetech.log e mostrados em portugues, nunca fecha calado.
+
+## Jogo 0.13.0 — Vila Viva — 08/12/2026
+- Criacao de personagem: nome, corpo base, cabelo, roupa e acessorio num
+  personagem unico (acabou trocar nos numeros 1/2/3). Refazer com P.
+- 6 moradores novos na Vila Sakura com rotina diaria (praca, rua, mercado,
+  igreja, rio, casa), dialogo e voz pt-BR. O dia passa com amanhecer,
+  entardecer e noite de lanternas.
+- Otimizacao de desempenho e qualidade Baixa/Media/Alta com efeito real.
+- Glitches: lanterna com nucleo visivel, janelas laterais dos dois lados.
+
 ## Jogo 0.12.4 — Menu em Abas — 08/12/2026
 - Menu ESC separado em abas: Configuracoes (Audio, Video com qualidade/resolucao/tela cheia, Jogo) e Teclas.
 - Teclas reatribuiveis: clique na acao e pressione a nova tecla; conflito troca as duas, ESC continua fixo, botao restaura o padrao. Tudo salvo no PC.
