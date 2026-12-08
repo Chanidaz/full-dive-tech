@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.12.1",
-    "label": "v0.12.1 Margem do Rio",
+    "version": "0.12.2",
+    "label": "v0.12.2 Fisica Estavel",
     "date": "2026-12-08",
-    "notes": "Saida do rio andando corrigida: rampa da margem suave, cerca fora da saida, auditoria andando 92/92 na VM e na RX 580.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/29560793146888391/k9nfkowcv6zdk78igom4mt6b/FullDive-0.12.1.zip",
-    "sha256": "18fd660beb9e5fa2611fd2ed87a893d44f6fd84f99a6f6704ef4329d5659bb3e",
-    "sizeBytes": 96900203,
+    "notes": "Fisica independente de FPS; lareira fora da cama; NPC nao trava jogador.",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/1871284527517978/atvx7hnp14xffv6hz92j9avr/FullDive-0.12.2.zip",
+    "sha256": "91a1c10ae6134fe1a82ecf320c6786d9cb7752d9f904c7bcb576aaee678fd8c5",
+    "sizeBytes": 96899878,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }

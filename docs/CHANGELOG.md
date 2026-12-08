@@ -1,5 +1,12 @@
 # Changelog
 
+## Jogo 0.12.2 — Fisica Estavel — 07/12/2026
+- Fisica independente de FPS: inimigos, projeteis e portas agora rodam no
+  tick de fisica fixo (antes dependiam do FPS de render e o comportamento
+  mudava de maquina para maquina).
+- Auditoria andando deterministica (passo de fisica igual ao do jogo).
+- Lareira fora da cama: layout interno reorganizado e espelhado entre casas.
+
 ## Jogo 0.12.1 — Margem do Rio — 07/12/2026
 - Saída do rio andando corrigida: a rampa da margem até o terraço das
   casas era íngreme demais e travava dependendo do frame; agora é suave
