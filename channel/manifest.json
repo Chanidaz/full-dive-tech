@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.14.2",
-    "label": "v0.14.2 Grama Shader",
+    "version": "0.15.0",
+    "label": "v0.15.0 Luz Viva",
     "date": "2026-12-08",
-    "notes": "Grama com shader por cima da base rudimentar (estilo shader de Minecraft): variacao de cor por ruido, rajadas de vento clareando e balancando os tufos, transicao suave grama/caminho. Nome do protagonista criado junto do personagem (padroes Renji/Yuna).",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/1650138203792054/btio3vn1f0zbre9vmjmcrdtt/FullDive-0.14.2.zip",
-    "sha256": "6a9d57b9192c865721720d9f6f332c1447ab874b5c10df39acaf56f2b2f3373d",
-    "sizeBytes": 98799296,
+    "notes": "Visual recriado no espirito do Complementary Shaders Reimagined com codigo proprio: sol quente, sombras macias, ceu azul profundo, nevoa azulada, grama/copas no vento, agua com reflexo de ceu, nuvens fofas.",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/2364085711096224/7irrfzr3cx9ovr9by8qukyry/FullDive-0.15.0.zip",
+    "sha256": "da3a1bea9abbbe97f8624ad80f7610d0e7b05e9c85b4668a0e0122ed79138f23",
+    "sizeBytes": 98801714,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }

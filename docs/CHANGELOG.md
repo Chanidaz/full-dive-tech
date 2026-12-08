@@ -1,5 +1,12 @@
 # Changelog
 
+## Jogo 0.15.0 — Luz Viva — 08/12/2026
+- Visual recriado no espirito do Complementary Shaders Reimagined
+  (Minecraft) com codigo proprio no Godot, sem copiar o shaderpack:
+  sol quente, sombras macias, ceu azul profundo, nevoa azulada,
+  color grading vibrante, grama/copas no vento, agua com reflexo
+  de ceu e brilho, nuvens fofas.
+
 ## Jogo 0.14.2 — Grama Shader — 08/12/2026
 - Grama com shader por cima da base rudimentar (ideia do Vinicios, estilo
   shader de Minecraft): variacao de cor por ruido no mundo, rajadas de
