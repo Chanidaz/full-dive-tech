@@ -3,13 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.15.0",
-    "label": "v0.15.0 Luz Viva",
-    "date": "2026-12-08",
-    "notes": "Visual recriado no espirito do Complementary Shaders Reimagined com codigo proprio: sol quente, sombras macias, ceu azul profundo, nevoa azulada, grama/copas no vento, agua com reflexo de ceu, nuvens fofas.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/2364085711096224/7irrfzr3cx9ovr9by8qukyry/FullDive-0.15.0.zip",
-    "sha256": "da3a1bea9abbbe97f8624ad80f7610d0e7b05e9c85b4668a0e0122ed79138f23",
-    "sizeBytes": 98801714,
+    "version": "0.16.0",
+    "label": "v0.16.0 Céu Vivo",
+    "date": "2026-12-09",
+    "notes": "Resposta ao feedback na foto da v0.15: cumulus grandes e fofas no horizonte, ceu azul vivo, sol quente com contraste, campo esmeralda com manchas de sol, grama mais alta e clara no vento, folhagem com clusters de luz/sombra e agua com reflexo mais forte. Diferenca inconfundivel na mesma vista da praca.",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/2193976378660147/d7v9cgcjgc3un9oipzuz1typ/FullDive-0.16.0.zip",
+    "sha256": "06c43fe26dc02db7ee089308aab5b639b1f74e4b65edc7c0b649097fcf50f483",
+    "sizeBytes": 98803756,
     "exe": "PrototipoImersaoQuarto.exe"
   }
 }

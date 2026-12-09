@@ -1,5 +1,12 @@
 # Changelog
 
+## Jogo 0.16.0 — Ceu Vivo — 08/12/2026
+- Resposta ao feedback na foto da v0.15 ("nem parece que tem shaders"):
+  cumulus grandes e fofas no horizonte, ceu azul vivo, sol quente com
+  contraste, campo esmeralda com manchas de sol, grama mais alta e
+  clara no vento, folhagem com clusters de luz/sombra, agua com
+  reflexo mais forte. Diferenca inconfundivel na mesma vista da praca.
+
 ## Jogo 0.15.0 — Luz Viva — 08/12/2026
 - Visual recriado no espirito do Complementary Shaders Reimagined
   (Minecraft) com codigo proprio no Godot, sem copiar o shaderpack:
