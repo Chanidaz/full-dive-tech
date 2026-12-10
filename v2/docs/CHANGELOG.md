@@ -1,5 +1,18 @@
 # Changelog — Full Dive Tech v2 (Unity)
 
+## Jogo 0.18.3 — HP/MP/XP limpo — 10/12/2026
+- Conjunto HP/MP/XP/level limpo igual a referencia: painel escuro
+  translucido arredondado, sem moldura ornamental, nome uma vez,
+  Lv + XP em cima, HP verde, MP azul, STA discreta.
+- Sem sobrepor a hotbar; funcionalidades, minimapa e mapa intocados.
+
+## Jogo 0.18.2 — Hotbar e XP — 10/12/2026
+- Hotbar bonitinha igual a foto, com espacamento e selecionado ciano.
+- XP junto do level/HP/MP.
+
+## Jogo 0.18.1 — Hotbar estilizada — 10/12/2026
+- Hotbar estilizada na raiz, minimapa intocado.
+
 ## Jogo 0.18.0 — Raiz: HUD, camera e movimento — 10/12/2026
 - Overlay removido; chat fora do HUD existente e sem bloco permanente de controles.
 - Camera ajustada no prefab; movimentacao com peso e animacao pela velocidade real.

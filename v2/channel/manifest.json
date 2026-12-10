@@ -3,26 +3,26 @@
     "channel": "stable-v2",
     "latest": {
         "date": "2026-12-10",
-        "downloadUrl": "https://muse.ai/files/1491660227364347/1154158204172464/avjv79n03a3hyp5ti1zd58h4/FullDive-0.18.2.zip.part00",
+        "downloadUrl": "https://muse.ai/files/1491660227364347/4162025537431809/5tn2ebzg520b04fxwwdmrgax/FullDive-0.18.3.zip.part00",
         "engine": "unity",
         "exe": "OpenMMORPG.exe",
-        "label": "v0.18.2 Hotbar e XP",
-        "notes": "Hotbar bonitinha igual a foto, com espacamento e selecionado ciano. Barra de XP saiu de baixo da hotbar e ficou junto do level/HP/MP, estilizada igual a foto. Funcionalidades, minimapa e mapa intocados.",
+        "label": "v0.18.3 HP/MP/XP limpo",
+        "notes": "Conjunto HP/MP/XP/level refeito limpo igual a referencia: painel escuro translucido arredondado, sem moldura ornamental, nome uma vez, Lv + XP em cima, HP verde, MP azul, STA discreta, sem sobrepor a hotbar. Funcionalidades, minimapa e mapa intocados.",
         "parts": [
             {
-                "sha256": "535851dd12888faecb83602e989f5eb5893042622fb2690b2cb7c8c2c2ac7bdf",
+                "sha256": "2d816332173661ea2604ed85d0fce1f185053b52a60fc4c59c10f19bb71ac53b",
                 "sizeBytes": 94371840,
-                "url": "https://muse.ai/files/1491660227364347/1154158204172464/avjv79n03a3hyp5ti1zd58h4/FullDive-0.18.2.zip.part00"
+                "url": "https://muse.ai/files/1491660227364347/4162025537431809/5tn2ebzg520b04fxwwdmrgax/FullDive-0.18.3.zip.part00"
             },
             {
-                "sha256": "8b59eeadad94704cc8311eb84b22f581510b21c55591e5afc49242d2197964ab",
-                "sizeBytes": 85778112,
-                "url": "https://muse.ai/files/1491660227364347/2182098692427024/j2yx5xd2qzve5bud85i2kev2/FullDive-0.18.2.zip.part01"
+                "sha256": "09a259d8980608f51fac486310bf9554337979b08dcd6b970a991235cdb08a75",
+                "sizeBytes": 85764541,
+                "url": "https://muse.ai/files/1491660227364347/1498624005538053/jlx6jxsfpzqyevrjt2c4yspq/FullDive-0.18.3.zip.part01"
             }
         ],
-        "sha256": "34a50becf75ab5f03f4749bf1bcac596e28fc73fca0bfb38bf3486d2ad39cede",
-        "sizeBytes": 180149952,
-        "version": "0.18.2"
+        "sha256": "d6154df2afa041c203de80a074de091eeb47b3a8b1a21acf1174c7f98ae4d7f1",
+        "sizeBytes": 180136381,
+        "version": "0.18.3"
     },
     "schema": 1
 }
