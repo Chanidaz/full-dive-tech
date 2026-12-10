@@ -3,26 +3,26 @@
     "channel": "stable-v2",
     "latest": {
         "date": "2026-12-10",
-        "downloadUrl": "https://muse.ai/files/1491660227364347/1530153272401381/f4dgnm66d9r7u3t9lkmx9wi9/FullDive-0.18.1.zip.part00",
+        "downloadUrl": "https://muse.ai/files/1491660227364347/1154158204172464/avjv79n03a3hyp5ti1zd58h4/FullDive-0.18.2.zip.part00",
         "engine": "unity",
         "exe": "OpenMMORPG.exe",
-        "label": "v0.18.1 Hotbar estilizada",
-        "notes": "Hotbar estilizada igual a do outro jogo, alterando na raiz somente a aparencia. Funcionalidades, minimapa e mapa intocados.",
+        "label": "v0.18.2 Hotbar e XP",
+        "notes": "Hotbar bonitinha igual a foto, com espacamento e selecionado ciano. Barra de XP saiu de baixo da hotbar e ficou junto do level/HP/MP, estilizada igual a foto. Funcionalidades, minimapa e mapa intocados.",
         "parts": [
             {
-                "sha256": "9e05e41670706cc6b05bf9c87511ed50ee1dd0a767fbc9bb8b17937fcc3dc6d5",
+                "sha256": "535851dd12888faecb83602e989f5eb5893042622fb2690b2cb7c8c2c2ac7bdf",
                 "sizeBytes": 94371840,
-                "url": "https://muse.ai/files/1491660227364347/1530153272401381/f4dgnm66d9r7u3t9lkmx9wi9/FullDive-0.18.1.zip.part00"
+                "url": "https://muse.ai/files/1491660227364347/1154158204172464/avjv79n03a3hyp5ti1zd58h4/FullDive-0.18.2.zip.part00"
             },
             {
-                "sha256": "83f1b05a34d5eab760e091337dd613f0aebd84ef042277fa7f1b626148a1b40d",
-                "sizeBytes": 85773932,
-                "url": "https://muse.ai/files/1491660227364347/1405958231419666/eqn9alo37f9xu19rz1uxper9/FullDive-0.18.1.zip.part01"
+                "sha256": "8b59eeadad94704cc8311eb84b22f581510b21c55591e5afc49242d2197964ab",
+                "sizeBytes": 85778112,
+                "url": "https://muse.ai/files/1491660227364347/2182098692427024/j2yx5xd2qzve5bud85i2kev2/FullDive-0.18.2.zip.part01"
             }
         ],
-        "sha256": "40311b258b3df7ba14a0bd17d01be1f1cda1366d78cc2ac2aa4f3b87cbc59635",
-        "sizeBytes": 180145772,
-        "version": "0.18.1"
+        "sha256": "34a50becf75ab5f03f4749bf1bcac596e28fc73fca0bfb38bf3486d2ad39cede",
+        "sizeBytes": 180149952,
+        "version": "0.18.2"
     },
     "schema": 1
 }
