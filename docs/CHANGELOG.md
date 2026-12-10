@@ -1,5 +1,21 @@
 # Changelog
 
+## Jogo 0.17.0 — Nova Base Unity — 09/12/2026
+- Nova base Unity/OpenMMORPG (MIT) pelo mesmo Full Dive Tech, com o mesmo
+  sistema de atualizacao automatica. Criacao de personagem, mundo e sistemas
+  prontos, rodando liso na RX 580 (128 fps de media medidos na prova).
+- Primeira fatia visual rumo a referencia: grama tapete baixo denso com
+  vento e flores, chao painterly vivo e ceu mais claro.
+- Versoes Godot anteriores continuam instaladas para rollback.
+
+## Prova Godot (nao publicada) — Terra Viva — 08/12/2026
+- Resposta ao veredito da v0.16 ("ceu top, agora do ceu pra baixo"):
+  ceu aprovado preservado; chao refeito organico e vivo em tudo —
+  grama menor/densa/macia no vento, flores, pedras facetadas, lajes
+  irregulares, grama invadindo o caminho, canteiros e jardins, copas
+  irregulares com raizes, casas acabadas em todas as faces, ponte com
+  tabuas estreitas, torii de pedra com hera e banner, lanternas acesas.
+
 ## Jogo 0.16.0 — Ceu Vivo — 08/12/2026
 - Resposta ao feedback na foto da v0.15 ("nem parece que tem shaders"):
   cumulus grandes e fofas no horizonte, ceu azul vivo, sol quente com

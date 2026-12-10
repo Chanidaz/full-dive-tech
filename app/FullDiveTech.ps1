@@ -33,13 +33,44 @@ $script:StatusLabel = $null
 $script:ProgressBar = $null
 $script:ProgressLabel = $null
 $script:GuiMode = $false
+$script:LogDir = Join-Path $script:DataRoot 'logs'
+$script:LogPath = Join-Path $script:LogDir 'fulldivetech.log'
 
-foreach ($d in @($script:DataRoot, $script:VersionsDir, $script:CacheDir)) {
-    if (-not (Test-Path $d)) { New-Item -ItemType Directory -Path $d -Force | Out-Null }
+foreach ($d in @($script:DataRoot, $script:VersionsDir, $script:CacheDir, $script:LogDir)) {
+    try { if (-not (Test-Path $d)) { New-Item -ItemType Directory -Path $d -Force | Out-Null } } catch {}
+}
+
+function Write-LogFile([string]$Line) {
+    try {
+        if ((Test-Path $script:LogPath) -and (Get-Item $script:LogPath).Length -gt 1MB) {
+            Move-Item $script:LogPath ($script:LogPath + '.old') -Force
+        }
+        Add-Content -Path $script:LogPath -Value $Line -Encoding UTF8
+    } catch {}
+}
+
+# Instancia antiga travada (processo sem janela) e encerrada; se ja houver
+# uma janela aberta, esta copia avisa e sai em vez de empilhar processos.
+function Resolve-OtherInstances {
+    try {
+        $others = @(Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorAction SilentlyContinue |
+            Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -match 'FullDiveTech\.ps1' })
+        foreach ($o in $others) {
+            $proc = Get-Process -Id $o.ProcessId -ErrorAction SilentlyContinue
+            if (-not $proc) { continue }
+            if ($proc.MainWindowTitle) {
+                try { Add-Type -AssemblyName System.Windows.Forms; [Windows.Forms.MessageBox]::Show('O Full Dive Tech ja esta aberto.', 'Full Dive Tech', 'OK', 'Information') | Out-Null } catch {}
+                exit 0
+            }
+            Write-LogFile "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Encerrando instancia travada sem janela (PID $($o.ProcessId))."
+            Stop-Process -Id $o.ProcessId -Force -ErrorAction SilentlyContinue
+        }
+    } catch { Write-LogFile "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Aviso ao checar instancias: $($_.Exception.Message)" }
 }
 
 function Write-Log([string]$Message) {
     $line = "[{0}] {1}" -f (Get-Date -Format 'HH:mm:ss'), $Message
+    Write-LogFile ("[{0}] {1}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $Message)
     if (-not $script:GuiMode) { Write-Host $line }
     if ($script:LogBox) {
         $script:LogBox.AppendText($line + "`r`n")
@@ -63,13 +94,26 @@ function Set-Progress([int]$Percent) {
 
 function Read-JsonFile([string]$Path, $Default) {
     if (Test-Path $Path) {
-        try { return (Get-Content -Raw -Encoding UTF8 $Path | ConvertFrom-Json) } catch {}
+        try {
+            $raw = Get-Content -Raw -Encoding UTF8 $Path
+            if ([string]::IsNullOrWhiteSpace($raw)) { throw 'arquivo vazio' }
+            return ($raw | ConvertFrom-Json)
+        } catch {
+            # Arquivo corrompido nao pode impedir a abertura: guarda copia e usa o padrao.
+            try {
+                $backup = $Path + '.corrompido-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
+                Move-Item $Path $backup -Force
+                Write-Log "Arquivo ilegivel ($([IO.Path]::GetFileName($Path))) movido para backup; usando padrao."
+            } catch {}
+        }
     }
     return $Default
 }
 
 function Save-JsonFile([string]$Path, $Object) {
-    $Object | ConvertTo-Json -Depth 8 | Set-Content -Encoding UTF8 $Path
+    $tmp = $Path + '.tmp'
+    $Object | ConvertTo-Json -Depth 8 | Set-Content -Encoding UTF8 $tmp
+    Move-Item $tmp $Path -Force
 }
 
 function Get-Config {
@@ -79,6 +123,8 @@ function Get-Config {
     if (-not $cfg.PSObject.Properties['channelUrl']) { $cfg | Add-Member channelUrl '' }
     if (-not $cfg.PSObject.Properties['autoUpdate']) { $cfg | Add-Member autoUpdate $true }
     if (-not $cfg.PSObject.Properties['channelName']) { $cfg | Add-Member channelName 'stable' }
+    if ($cfg.channelUrl -isnot [string]) { $cfg.channelUrl = '' }
+    $cfg.autoUpdate = [bool]$cfg.autoUpdate
     return $cfg
 }
 
@@ -90,6 +136,9 @@ function Get-State {
         $state = [pscustomobject]@{ currentVersion = $null; history = @(); lastCheck = $null }
     }
     if (-not $state.PSObject.Properties['history']) { $state | Add-Member history @() }
+    if (-not $state.PSObject.Properties['currentVersion']) { $state | Add-Member currentVersion $null }
+    if (-not $state.PSObject.Properties['lastCheck']) { $state | Add-Member lastCheck $null }
+    $state.history = @($state.history | Where-Object { $_ -is [string] -and $_ })
     return $state
 }
 
@@ -114,7 +163,7 @@ function Get-Manifest([string]$Source) {
     if (-not $Source) { throw 'Nenhum canal configurado. Cole a URL do manifest.json em Configurações.' }
     if ($Source -match '^https://') {
         Write-Log "Consultando canal: $Source"
-        return Invoke-RestMethod -Uri $Source -UseBasicParsing -TimeoutSec 30
+        return Invoke-RestMethod -Uri $Source -UseBasicParsing -TimeoutSec 10
     }
     if ($Source -match '^http://') { throw 'Canal precisa ser HTTPS.' }
     if (Test-Path $Source) {
@@ -154,10 +203,12 @@ function Find-GameExe([string]$VersionDir, [string]$Preferred) {
         $candidate = Join-Path $VersionDir $Preferred
         if (Test-Path $candidate) { return $candidate }
     }
-    $known = Join-Path $VersionDir 'PrototipoImersaoQuarto.exe'
-    if (Test-Path $known) { return $known }
+    foreach ($knownName in @('OpenMMORPG.exe', 'PrototipoImersaoQuarto.exe')) {
+        $known = Join-Path $VersionDir $knownName
+        if (Test-Path $known) { return $known }
+    }
     $exe = Get-ChildItem -Path $VersionDir -Filter '*.exe' -Recurse -File |
-        Where-Object { $_.Name -notmatch 'FullDiveTech|unins|setup' } |
+        Where-Object { $_.Name -notmatch 'FullDiveTech|unins|setup|UnityCrashHandler' } |
         Select-Object -First 1
     if ($exe) { return $exe.FullName }
     return $null
@@ -198,10 +249,44 @@ function Download-Package($Latest) {
     if (-not $Latest.sha256) { throw 'Manifest sem sha256. Por seguranca, nao vou baixar.' }
     $fileName = 'FullDive-' + ($Latest.version -replace '[^A-Za-z0-9.\-]', '_') + '.zip'
     $dest = Join-Path $script:CacheDir $fileName
+    if ((Test-Path $dest) -and $Latest.sha256 -and ((Get-Sha256 $dest) -eq ([string]$Latest.sha256).ToLowerInvariant())) {
+        Write-Log 'Pacote ja estava baixado e conferido; reaproveitando.'
+        return $dest
+    }
     Write-Log "Baixando $($Latest.label) ($([Math]::Round($Latest.sizeBytes/1MB,1)) MB)..."
+    if ($Latest.parts) {
+        $out = [IO.File]::Create($dest)
+        try {
+            $idx = 0
+            foreach ($part in @($Latest.parts)) {
+                $idx++
+                $partUrl = [string]$part.url
+                if ($partUrl -notmatch '^https://') { throw 'URL de parte do manifest precisa ser HTTPS.' }
+                $partFile = "$dest.part$idx"
+                Write-Log "Baixando parte $idx de $(@($Latest.parts).Count)..."
+                Invoke-WebRequest -Uri $partUrl -OutFile $partFile -UseBasicParsing -TimeoutSec 600
+                if ($part.sha256 -and ((Get-Sha256 $partFile) -ne ([string]$part.sha256).ToLowerInvariant())) { throw "SHA-256 da parte $idx nao bate." }
+                $in = [IO.File]::OpenRead($partFile)
+                try { $in.CopyTo($out) } finally { $in.Close() }
+                Remove-Item $partFile -Force -ErrorAction SilentlyContinue
+                Set-Progress ([Math]::Round(100 * $idx / @($Latest.parts).Count))
+            }
+        } finally { $out.Close() }
+        return $dest
+    }
     try {
+        # Remove job BITS antigo do mesmo destino, que seguraria o arquivo.
+        Get-BitsTransfer -ErrorAction SilentlyContinue |
+            Where-Object { $_.DisplayName -eq 'Full Dive Tech' } |
+            ForEach-Object { Remove-BitsTransfer -BitsJob $_ -ErrorAction SilentlyContinue }
         $job = Start-BitsTransfer -Source $url -Destination $dest -Asynchronous -DisplayName 'Full Dive Tech'
+        $lastBytes = -1; $lastProgress = Get-Date
         while ($job.JobState -in @('Transferring','Connecting','Queued','TransientError')) {
+            if ($job.BytesTransferred -ne $lastBytes) { $lastBytes = $job.BytesTransferred; $lastProgress = Get-Date }
+            if (((Get-Date) - $lastProgress).TotalSeconds -gt 60) {
+                Remove-BitsTransfer -BitsJob $job -ErrorAction SilentlyContinue
+                throw 'download sem progresso por 60 segundos'
+            }
             if ($job.BytesTotal -gt 0) {
                 $pct = [Math]::Round(100 * $job.BytesTransferred / $job.BytesTotal)
                 Set-Progress $pct
@@ -214,7 +299,7 @@ function Download-Package($Latest) {
         Complete-BitsTransfer -BitsJob $job
     } catch {
         Write-Log "BITS falhou ($($_.Exception.Message)). Tentando download direto..."
-        Invoke-WebRequest -Uri $url -OutFile $dest -UseBasicParsing
+        Invoke-WebRequest -Uri $url -OutFile $dest -UseBasicParsing -TimeoutSec 300
     }
     return $dest
 }
@@ -264,6 +349,7 @@ function Set-CurrentVersion([string]$Version) {
 }
 
 # ---------- CLI ----------
+Resolve-OtherInstances
 if ($Check -or $Launch -or $InstallZip) {
     try {
         if ($InstallZip) {
@@ -274,6 +360,7 @@ if ($Check -or $Launch -or $InstallZip) {
         if ($Launch) { Start-CurrentGame }
         exit 0
     } catch {
+        Write-Log "ERRO: $($_.Exception.Message)"
         Write-Host "ERRO: $($_.Exception.Message)"
         exit 1
     }
@@ -281,6 +368,7 @@ if ($Check -or $Launch -or $InstallZip) {
 
 # ---------- GUI ----------
 $script:GuiMode = $true
+try {
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
@@ -468,6 +556,7 @@ $script:LogBox.Font = New-Object Drawing.Font('Consolas', 9.5)
 $pageLog.Controls.Add($script:LogBox)
 
 function Refresh-Ui {
+  try {
     $state = Get-State
     $cfg = Get-Config
     $current = if ($state.currentVersion) { $state.currentVersion } else { 'nenhuma' }
@@ -491,6 +580,7 @@ function Refresh-Ui {
     if ($script:LatestManifest -and $script:LatestManifest.latest.notes) {
         $newsBox.Text = "Ultima versao do canal: $($script:LatestManifest.latest.version) - $($script:LatestManifest.latest.label)`r`n`r`n$($script:LatestManifest.latest.notes)`r`n`r`n---`r`n`r`n" + $newsBox.Text
     }
+  } catch { Write-Log "Aviso ao atualizar a tela: $($_.Exception.Message)" }
 }
 
 function Invoke-Safe([scriptblock]$Action) {
@@ -550,20 +640,43 @@ $docList.Add_SelectedIndexChanged({
 
 Refresh-Ui
 Write-Log 'Full Dive Tech aberto.'
-$form.Add_Shown({
-    $cfg = Get-Config
-    if ($cfg.channelUrl) {
-        Invoke-Safe {
-            if ($cfg.autoUpdate) { Update-FromChannel $false | Out-Null }
-            else {
-                $manifestData = Get-Manifest ([string]$cfg.channelUrl)
-                $script:LatestManifest = $manifestData
-                Write-Log "Ultima versao no canal: $($manifestData.latest.version)"
+# Janela aparece primeiro; rede/atualizacao so depois, via timer, com timeout.
+$script:StartupTimer = New-Object Windows.Forms.Timer
+$script:StartupTimer.Interval = 600
+$script:StartupTimer.Add_Tick({
+    $script:StartupTimer.Stop()
+    try {
+        $cfg = Get-Config
+        if ($cfg.channelUrl) {
+            if ($cfg.autoUpdate) {
+                try { Update-FromChannel $false | Out-Null }
+                catch { Write-Log "Nao consegui verificar atualizacao agora: $($_.Exception.Message) Voce pode jogar a versao instalada ou tentar de novo no botao." }
+            } else {
+                try {
+                    $manifestData = Get-Manifest ([string]$cfg.channelUrl)
+                    $script:LatestManifest = $manifestData
+                    Write-Log "Ultima versao no canal: $($manifestData.latest.version)"
+                } catch { Write-Log "Nao consegui consultar o canal agora: $($_.Exception.Message)" }
             }
+        } else {
+            Write-Log 'Canal de atualizacao ainda nao configurado. Importe um zip local ou configure em Configurações.'
         }
-    } else {
-        Write-Log 'Canal de atualizacao ainda nao configurado. Importe um zip local ou configure em Configurações.'
-    }
+    } catch { Write-Log "Aviso na abertura: $($_.Exception.Message)" }
+    Refresh-Ui
+})
+$form.Add_Shown({
+    $form.Activate()
+    $form.BringToFront()
+    $script:StartupTimer.Start()
 })
 
 [void]$form.ShowDialog()
+} catch {
+    $msg = $_.Exception.Message
+    Write-LogFile "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] ERRO FATAL: $msg`r`n$($_.ScriptStackTrace)"
+    try {
+        Add-Type -AssemblyName System.Windows.Forms
+        [Windows.Forms.MessageBox]::Show("O Full Dive Tech encontrou um erro e nao conseguiu abrir.`r`n`r`n$msg`r`n`r`nDetalhes salvos em:`r`n$script:LogPath", 'Full Dive Tech', 'OK', 'Error') | Out-Null
+    } catch {}
+    exit 1
+}
