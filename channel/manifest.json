@@ -3,26 +3,13 @@
   "app": "Full Dive Tech",
   "channel": "stable",
   "latest": {
-    "version": "0.17.0",
-    "label": "v0.17.0 Nova Base Unity",
+    "version": "0.16.0",
+    "label": "v0.16.0 Céu Vivo",
     "date": "2026-12-09",
-    "notes": "Nova base Unity/OpenMMORPG pelo mesmo Full Dive Tech: criacao de personagem, mundo e sistemas prontos rodando liso na RX 580. Primeira fatia visual rumo a referencia: grama tapete baixo denso com vento e flores, chao painterly vivo e ceu mais claro. Versoes Godot anteriores continuam instaladas para rollback.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/1829284061549629/2qxfv8c8vcauiqktimk67ql2/FullDive-0.17.0.zip.part00",
-    "sha256": "6c5516d8878fb2bb643b79287d76e8d55451003b21fcf07a59298267ba4c6fff",
-    "sizeBytes": 180597499,
-    "exe": "OpenMMORPG.exe",
-    "engine": "unity",
-    "parts": [
-      {
-        "url": "https://muse.ai/files/1491660227364347/1829284061549629/2qxfv8c8vcauiqktimk67ql2/FullDive-0.17.0.zip.part00",
-        "sha256": "a248b13fe704b17027a2c493c6e994edfb676fd8413d60418d5acba8e4cd043f",
-        "sizeBytes": 94371840
-      },
-      {
-        "url": "https://muse.ai/files/1491660227364347/2561592377698711/gtmwt5hsehi23vbfrb8hvbaf/FullDive-0.17.0.zip.part01",
-        "sha256": "ec6d95fec0cb6cedcf8e68d68d217ee1bcb58e42bb0a97c55d9370451424e7c4",
-        "sizeBytes": 86225659
-      }
-    ]
+    "notes": "Resposta ao feedback na foto da v0.15: cumulus grandes e fofas no horizonte, ceu azul vivo, sol quente com contraste, campo esmeralda com manchas de sol, grama mais alta e clara no vento, folhagem com clusters de luz/sombra e agua com reflexo mais forte. Diferenca inconfundivel na mesma vista da praca.",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/2193976378660147/d7v9cgcjgc3un9oipzuz1typ/FullDive-0.16.0.zip",
+    "sha256": "06c43fe26dc02db7ee089308aab5b639b1f74e4b65edc7c0b649097fcf50f483",
+    "sizeBytes": 98803756,
+    "exe": "PrototipoImersaoQuarto.exe"
   }
 }

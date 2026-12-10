@@ -203,12 +203,10 @@ function Find-GameExe([string]$VersionDir, [string]$Preferred) {
         $candidate = Join-Path $VersionDir $Preferred
         if (Test-Path $candidate) { return $candidate }
     }
-    foreach ($knownName in @('OpenMMORPG.exe', 'PrototipoImersaoQuarto.exe')) {
-        $known = Join-Path $VersionDir $knownName
-        if (Test-Path $known) { return $known }
-    }
+    $known = Join-Path $VersionDir 'PrototipoImersaoQuarto.exe'
+    if (Test-Path $known) { return $known }
     $exe = Get-ChildItem -Path $VersionDir -Filter '*.exe' -Recurse -File |
-        Where-Object { $_.Name -notmatch 'FullDiveTech|unins|setup|UnityCrashHandler' } |
+        Where-Object { $_.Name -notmatch 'FullDiveTech|unins|setup' } |
         Select-Object -First 1
     if ($exe) { return $exe.FullName }
     return $null
@@ -254,26 +252,6 @@ function Download-Package($Latest) {
         return $dest
     }
     Write-Log "Baixando $($Latest.label) ($([Math]::Round($Latest.sizeBytes/1MB,1)) MB)..."
-    if ($Latest.parts) {
-        $out = [IO.File]::Create($dest)
-        try {
-            $idx = 0
-            foreach ($part in @($Latest.parts)) {
-                $idx++
-                $partUrl = [string]$part.url
-                if ($partUrl -notmatch '^https://') { throw 'URL de parte do manifest precisa ser HTTPS.' }
-                $partFile = "$dest.part$idx"
-                Write-Log "Baixando parte $idx de $(@($Latest.parts).Count)..."
-                Invoke-WebRequest -Uri $partUrl -OutFile $partFile -UseBasicParsing -TimeoutSec 600
-                if ($part.sha256 -and ((Get-Sha256 $partFile) -ne ([string]$part.sha256).ToLowerInvariant())) { throw "SHA-256 da parte $idx nao bate." }
-                $in = [IO.File]::OpenRead($partFile)
-                try { $in.CopyTo($out) } finally { $in.Close() }
-                Remove-Item $partFile -Force -ErrorAction SilentlyContinue
-                Set-Progress ([Math]::Round(100 * $idx / @($Latest.parts).Count))
-            }
-        } finally { $out.Close() }
-        return $dest
-    }
     try {
         # Remove job BITS antigo do mesmo destino, que seguraria o arquivo.
         Get-BitsTransfer -ErrorAction SilentlyContinue |
