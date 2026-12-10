@@ -6,7 +6,7 @@
     "version": "0.17.0",
     "label": "v0.17.0 Nova Base Unity",
     "date": "2026-12-09",
-    "notes": "Nova base Unity/OpenMMORPG pelo mesmo Full Dive Tech: criacao de personagem, mundo e sistemas prontos rodando liso na RX 580. Primeira fatia visual rumo a referencia: grama tapete baixo denso com vento e flores, chao painterly vivo e ceu mais claro. Versoes Godot anteriores continuam instaladas para rollback.",
+    "notes": "Base Unity/OpenMMORPG (MIT) no Full Dive Tech v2, canal e instalacao separados do antigo (Godot). Criacao de personagem, mundo e sistemas prontos. Primeira fatia visual rumo a referencia: grama tapete baixo denso com vento e flores, chao painterly vivo e ceu mais claro.",
     "downloadUrl": "https://muse.ai/files/1491660227364347/1829284061549629/2qxfv8c8vcauiqktimk67ql2/FullDive-0.17.0.zip.part00",
     "sha256": "6c5516d8878fb2bb643b79287d76e8d55451003b21fcf07a59298267ba4c6fff",
     "sizeBytes": 180597499,
