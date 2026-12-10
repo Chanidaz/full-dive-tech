@@ -3,25 +3,25 @@
   "app": "Full Dive Tech v2",
   "channel": "stable-v2",
   "latest": {
-    "version": "0.17.0",
-    "label": "v0.17.0 Nova Base Unity",
-    "date": "2026-12-09",
-    "notes": "Base Unity/OpenMMORPG (MIT) no Full Dive Tech v2, canal e instalacao separados do antigo (Godot). Criacao de personagem, mundo e sistemas prontos. Primeira fatia visual rumo a referencia: grama tapete baixo denso com vento e flores, chao painterly vivo e ceu mais claro.",
-    "downloadUrl": "https://muse.ai/files/1491660227364347/1829284061549629/2qxfv8c8vcauiqktimk67ql2/FullDive-0.17.0.zip.part00",
-    "sha256": "6c5516d8878fb2bb643b79287d76e8d55451003b21fcf07a59298267ba4c6fff",
-    "sizeBytes": 180597499,
+    "version": "0.18.0",
+    "label": "v0.18.0 Raiz: HUD, camera e movimento",
+    "date": "2026-12-10",
+    "notes": "Sem overlay e sem mexer no mapa: chat removido do HUD existente, sem bloco permanente de controles, camera ajustada no prefab e movimentacao com peso (input, velocidade e animacao pela velocidade real). Passada visual que derrubava o FPS foi revertida/tetada.",
+    "downloadUrl": "https://muse.ai/files/1491660227364347/1849101316380659/xer7ksaybv3hmd7ojidjd8ak/FullDive-0.18.0.zip.part00",
+    "sha256": "5163508f3e4fe90abc10e9b1e31578d17587ac9f591cbdd030f8bb43ce2ae27c",
+    "sizeBytes": 180128706,
     "exe": "OpenMMORPG.exe",
     "engine": "unity",
     "parts": [
       {
-        "url": "https://muse.ai/files/1491660227364347/1829284061549629/2qxfv8c8vcauiqktimk67ql2/FullDive-0.17.0.zip.part00",
-        "sha256": "a248b13fe704b17027a2c493c6e994edfb676fd8413d60418d5acba8e4cd043f",
+        "url": "https://muse.ai/files/1491660227364347/1849101316380659/xer7ksaybv3hmd7ojidjd8ak/FullDive-0.18.0.zip.part00",
+        "sha256": "cf383e0dc81dd1cff5328c890ffd39c9d587f1f266829ff146c02dec0b83868e",
         "sizeBytes": 94371840
       },
       {
-        "url": "https://muse.ai/files/1491660227364347/2561592377698711/gtmwt5hsehi23vbfrb8hvbaf/FullDive-0.17.0.zip.part01",
-        "sha256": "ec6d95fec0cb6cedcf8e68d68d217ee1bcb58e42bb0a97c55d9370451424e7c4",
-        "sizeBytes": 86225659
+        "url": "https://muse.ai/files/1491660227364347/3450755211793429/1rbw8gow7h68bufmc0oz6lia/FullDive-0.18.0.zip.part01",
+        "sha256": "41cde70fd28705f2abb9ab118a12f11ce2d72e06124556c7d0742074ab9d1046",
+        "sizeBytes": 85756866
       }
     ]
   }
