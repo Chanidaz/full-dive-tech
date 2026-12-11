@@ -1,5 +1,17 @@
 # Changelog — Full Dive Tech v2 (Unity)
 
+## Jogo 0.19.0 — Primeira Pessoa — 10/12/2026
+- Jogabilidade so em primeira pessoa: entra no mapa ja nos olhos do
+  personagem, sem alternar pra terceira pessoa.
+- Mouse olha livre e fica capturado; so solta com menu/dialogo ou
+  campo de texto, e recaptura sozinho ao fechar o menu, clicar ou
+  voltar o foco.
+- Olhando pra baixo ve o proprio corpo, sem cabeca/pescoco na tela;
+  olhando pra cima nao ve mais nick/barra/escudo acima da cabeca.
+- Andar/correr/virar/pular/strafe e combate preservados (clique
+  esquerdo ataca, Tab mira, hotkeys 1-6); HUD, hotbar, mapa e
+  minimapa intocados.
+
 ## Jogo 0.18.9 — Pulo reconstruido — 10/12/2026
 - Pernas no ar refeitas: joelhos fechados, sem pose de perereca/sapo.
 - Clips derivados dos CC0 do projeto (subida/queda/pouso), sem agachamento

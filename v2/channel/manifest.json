@@ -1,1 +1,28 @@
-{"app": "Full Dive Tech v2", "channel": "stable-v2", "latest": {"date": "2026-12-10", "downloadUrl": "https://muse.ai/files/1491660227364347/1680460856957577/z7bak7erv6xlme72j8s4bdvh/FullDive-0.18.9.zip.part00", "engine": "unity", "exe": "OpenMMORPG.exe", "label": "v0.18.9 pulo reconstruido: pernas fechadas, sem perereca", "notes": "Pulo refeito na raiz a partir dos clips CC0 licenciados: clips derivados FD_Jump_Rise/Fall/Land com joelhos fechados (abertura maxima 0,31m/0,26m/0,24m contra 0,82m/0,62m antes), sem agachamento profundo nem squash de pouso (quadril minimo do pouso 0,64m contra 0,42m), altura 1,35m, gravidade assimetrica, transicao subida->queda pela velocidade vertical real, pausa pos-pouso 0,08s (era 1s) e pouso cancelavel pelo movimento. Corrida aprovada, mapa, minimapa e HUD intocados.", "parts": [{"sha256": "090a385795c6d58b64b749a281a3364be3d8327547ccc15903b945f79ed80bd0", "sizeBytes": 94371840, "url": "https://muse.ai/files/1491660227364347/1680460856957577/z7bak7erv6xlme72j8s4bdvh/FullDive-0.18.9.zip.part00"}, {"sha256": "57c217a347e75379325d3e002b4d76f19a98948ec5b8f56576ac575156e64952", "sizeBytes": 89367866, "url": "https://muse.ai/files/1491660227364347/1155190920768740/5a7lfeckvwak4d2684z9xzpo/FullDive-0.18.9.zip.part01"}], "sha256": "448702c80446c36672452d50c054fc069a1793e8f056925a7c45bf84d0bb39f2", "sizeBytes": 183739706, "version": "0.18.9"}, "schema": 1}
+{
+ "app": "Full Dive Tech v2",
+ "channel": "stable-v2",
+ "schema": 1,
+ "latest": {
+  "date": "2026-12-10",
+  "engine": "unity",
+  "exe": "OpenMMORPG.exe",
+  "version": "0.19.0",
+  "label": "v0.19.0 primeira pessoa: so FP, mouse preso, sem nick na tela",
+  "notes": "Jogabilidade so em primeira pessoa: entra no mapa ja nos olhos do personagem, sem alternar pra terceira pessoa (V/roda nao saem). Mouse olha livre e fica capturado; so solta com menu/dialogo ou campo de texto, e recaptura sozinho ao fechar o menu, clicar ou voltar o foco, sem precisar alternar camera. Olhando pra baixo ve o proprio corpo (cabeca/cabelo escondidos, sem pescoco atravessando); olhando pra cima nao ve mais o nick/barra/escudo acima da propria cabeca. Andar/correr/virar/pular/strafe e combate (clique esquerdo ataca, Tab mira, hotkeys 1-6) preservados; HUD, hotbar, mapa e minimapa intocados.",
+  "downloadUrl": "https://muse.ai/files/1491660227364347/2262625127801144/k769msuq6bqyfu5t9mgi5sfc/FullDive-0.19.0.zip.part00",
+  "sha256": "617c44e3e4bb96667f49767759da70f376abdb8e5325e334916abe5b583e749f",
+  "sizeBytes": 183742837,
+  "parts": [
+   {
+    "url": "https://muse.ai/files/1491660227364347/2262625127801144/k769msuq6bqyfu5t9mgi5sfc/FullDive-0.19.0.zip.part00",
+    "sha256": "e7cd87252454f06ac295c3bef3d4977a6c5a34a3fceb44b187a83e649ea2e4e0",
+    "sizeBytes": 94371840
+   },
+   {
+    "url": "https://muse.ai/files/1491660227364347/1906740247171134/vstbeeq28li7ull8vueeu4fe/FullDive-0.19.0.zip.part01",
+    "sha256": "031b18a39bf23930e11dbb7e539ea952afb5aa8d6ba515253eb70108949de04b",
+    "sizeBytes": 89370997
+   }
+  ]
+ }
+}
