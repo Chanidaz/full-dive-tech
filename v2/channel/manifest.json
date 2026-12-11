@@ -3,25 +3,25 @@
  "channel": "stable-v2",
  "schema": 1,
  "latest": {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "engine": "unity",
   "exe": "OpenMMORPG.exe",
-  "version": "0.19.0",
-  "label": "v0.19.0 primeira pessoa: so FP, mouse preso, sem nick na tela",
-  "notes": "Jogabilidade so em primeira pessoa: entra no mapa ja nos olhos do personagem, sem alternar pra terceira pessoa (V/roda nao saem). Mouse olha livre e fica capturado; so solta com menu/dialogo ou campo de texto, e recaptura sozinho ao fechar o menu, clicar ou voltar o foco, sem precisar alternar camera. Olhando pra baixo ve o proprio corpo (cabeca/cabelo escondidos, sem pescoco atravessando); olhando pra cima nao ve mais o nick/barra/escudo acima da propria cabeca. Andar/correr/virar/pular/strafe e combate (clique esquerdo ataca, Tab mira, hotkeys 1-6) preservados; HUD, hotbar, mapa e minimapa intocados.",
-  "downloadUrl": "https://muse.ai/files/1491660227364347/2262625127801144/k769msuq6bqyfu5t9mgi5sfc/FullDive-0.19.0.zip.part00",
-  "sha256": "617c44e3e4bb96667f49767759da70f376abdb8e5325e334916abe5b583e749f",
-  "sizeBytes": 183742837,
+  "version": "0.19.1",
+  "label": "v0.19.1 mira central, mouse manda no ataque, loot sem janela",
+  "notes": "Ponto de mira discreto no centro da tela (ambar sobre inimigo). Selecao/ataque/skill pelo centro da camera: acabou point-click, lock de 30m, perseguicao e virar o corpo pro alvo - o mouse manda na direcao inclusive durante o golpe, virar e clicar em outro inimigo troca de alvo na hora, olhar pra longe cancela a acao pendente. Tab escolhe no cone da camera sem virar o corpo. Hitbox melee: obstaculo atras do inimigo nao cancela mais o golpe. Loot/carve sem janela modal: E no cadaver/container pega tudo na hora e continua lutando, inventario depois. Primeira fatia da remodelagem inspirada em Monster Hunter (plano em fatias). HUD aprovado, mapa e minimapa intocados nesta fatia.",
+  "downloadUrl": "https://muse.ai/files/1491660227364347/1703052361216669/fwc2t0faxo17mi3re8y9l6qb/FullDive-0.19.1.zip.part00",
+  "sha256": "32282d66390a9651acad754aee20d9f86500cff26981b7ac179a7c825853f708",
+  "sizeBytes": 183745189,
   "parts": [
    {
-    "url": "https://muse.ai/files/1491660227364347/2262625127801144/k769msuq6bqyfu5t9mgi5sfc/FullDive-0.19.0.zip.part00",
-    "sha256": "e7cd87252454f06ac295c3bef3d4977a6c5a34a3fceb44b187a83e649ea2e4e0",
+    "url": "https://muse.ai/files/1491660227364347/1703052361216669/fwc2t0faxo17mi3re8y9l6qb/FullDive-0.19.1.zip.part00",
+    "sha256": "1d9bcd1206a8f6ffdc1e44483d99156e1bb2b3bd7455fa30184a70bc7bd87e6a",
     "sizeBytes": 94371840
    },
    {
-    "url": "https://muse.ai/files/1491660227364347/1906740247171134/vstbeeq28li7ull8vueeu4fe/FullDive-0.19.0.zip.part01",
-    "sha256": "031b18a39bf23930e11dbb7e539ea952afb5aa8d6ba515253eb70108949de04b",
-    "sizeBytes": 89370997
+    "url": "https://muse.ai/files/1491660227364347/1441882091050172/z5u6uizu028vg8yd0yo1ef2d/FullDive-0.19.1.zip.part01",
+    "sha256": "101e834172078638612667d0620dece12a27426c3e3f11aaea66db5b5e68ee3b",
+    "sizeBytes": 89373349
    }
   ]
  }
